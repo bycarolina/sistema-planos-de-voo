@@ -1,0 +1,2 @@
+-- Migração inicial: será preenchida na etapa de persistência.
+-- Arquivo intencionalmente sem tabelas nesta etapa de estruturação.
