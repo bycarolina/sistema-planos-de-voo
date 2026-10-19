@@ -53,13 +53,6 @@ O banco é inicializado com aeroportos, aerovias, pilotos e aeronaves por meio d
 
 ```powershell
 Invoke-RestMethod "$base/planos?situacao=APROVADO" |
-    Select-Object -ExpandProperty id
-```
-
-Também é possível exibir o resumo completo:
-
-```powershell
-Invoke-RestMethod "$base/planos?situacao=APROVADO" |
     Format-Table id, origem, destino, partida, situacao
 ```
 
@@ -122,7 +115,7 @@ A aerovia R8 liga FLN a POA, com distância de 363 km.
 Defina um trecho a 30.000 pés, com pouso no destino e permanência de 60 minutos na vaga 10:
 
 ```powershell
-$trechos = @(
+$trechos = ConvertTo-Json -InputObject @(
     @{
         aerovia = "R8"
         altitude = 30000
@@ -131,7 +124,7 @@ $trechos = @(
         vaga = 10
         permanenciaMinutos = 60
     }
-) | ConvertTo-Json -Depth 5
+) -Depth 5
 
 Invoke-RestMethod `
     -Uri "$base/planos/$id1/trechos" `
@@ -142,10 +135,13 @@ Invoke-RestMethod `
 
 **Resultado esperado:** resposta contendo o ID do plano e `quantidadeTrechos` igual a 1.
 
+**Observação:** o parâmetro `-InputObject` é necessário para preservar o formato de array JSON quando existe apenas um trecho. O endpoint espera uma lista de trechos, mesmo que ela contenha um único elemento.
+
 ## 6. Validar o plano
 
 ```powershell
-Invoke-RestMethod "$base/planos/$id1/validacao"
+Invoke-RestMethod "$base/planos/$id1/validacao" |
+    ConvertTo-Json -Depth 10
 ```
 
 **Resultado esperado:**
@@ -160,6 +156,8 @@ Invoke-RestMethod "$base/planos/$id1/validacao"
 A validação verifica o percurso, as restrições operacionais e a disponibilidade de recursos.
 
 ## 7. Aprovar o plano
+
+Execute a aprovação somente se a validação retornar `valido: true`.
 
 ```powershell
 Invoke-RestMethod `
@@ -210,12 +208,14 @@ $plano2 = Invoke-RestMethod `
     -Body $corpo2
 
 $id2 = $plano2.id
+
+$plano2
 ```
 
 Defina o mesmo trecho, mas utilize outra vaga no aeroporto de destino, para que o conflito seja especificamente de altitude:
 
 ```powershell
-$trechos2 = @(
+$trechos2 = ConvertTo-Json -InputObject @(
     @{
         aerovia = "R8"
         altitude = 30000
@@ -224,7 +224,7 @@ $trechos2 = @(
         vaga = 11
         permanenciaMinutos = 60
     }
-) | ConvertTo-Json -Depth 5
+) -Depth 5
 
 Invoke-RestMethod `
     -Uri "$base/planos/$id2/trechos" `
@@ -236,7 +236,8 @@ Invoke-RestMethod `
 Consulte a validação:
 
 ```powershell
-Invoke-RestMethod "$base/planos/$id2/validacao"
+Invoke-RestMethod "$base/planos/$id2/validacao" |
+    ConvertTo-Json -Depth 10
 ```
 
 **Resultado esperado:** `valido` igual a `false`, com mensagem relacionada ao conflito de disponibilidade.
@@ -249,13 +250,15 @@ try {
         -Uri "$base/planos/$id2/aprovar" `
         -Method Post `
         -ErrorAction Stop
-} catch {
+}
+catch {
     Write-Host "Conflito detectado, como esperado."
-    Write-Host $_.Exception.Message
+    Write-Host "HTTP:" ([int]$_.Exception.Response.StatusCode)
+    Write-Host "Mensagem:" $_.Exception.Message
 }
 ```
 
-**Resultado esperado:** a aprovação é recusada por conflito de recursos, sem registrar reservas para o segundo plano.
+**Resultado esperado:** HTTP 409 (Conflito). A aprovação é recusada, sem registrar reservas para o segundo plano.
 
 ## 10. Cancelar o primeiro plano
 
@@ -288,8 +291,11 @@ Invoke-RestMethod `
 Com a reserva anterior liberada, valide novamente:
 
 ```powershell
-Invoke-RestMethod "$base/planos/$id2/validacao"
+Invoke-RestMethod "$base/planos/$id2/validacao" |
+    ConvertTo-Json -Depth 10
 ```
+
+**Resultado esperado:** `valido: true`, sem erros.
 
 Em seguida, aprove:
 
@@ -303,35 +309,66 @@ Invoke-RestMethod `
 
 Isso demonstra que o recurso foi liberado pelo cancelamento e pôde ser utilizado por outro plano.
 
+Confirme que a altitude voltou a ficar ocupada:
+
+```powershell
+Invoke-RestMethod `
+    "$base/disponibilidade/aerovias?aerovia=R8&inicio=$inicio&fim=$fim" |
+    ConvertTo-Json -Depth 10
+```
+
+**Resultado esperado:** 30.000 pés aparece novamente em `altitudesOcupadas`.
+
 ## 13. Consultar as vagas no destino
 
 O segundo plano utiliza a vaga 11 em POA.
 
-Para consultar a ocupação após a chegada, calcule um intervalo que abranja o pouso:
+Para consultar a ocupação após a chegada, calcule um intervalo que abranja o pouso e a permanência:
 
 ```powershell
-$consultaInicio = ([datetime]$data).AddHours(1).ToString("yyyy-MM-ddTHH:mm:ss")
-$consultaFim = ([datetime]$data).AddHours(3).ToString("yyyy-MM-ddTHH:mm:ss")
+$consultaInicio = $data
+$consultaFim = ([datetime]$data).AddHours(2).ToString("yyyy-MM-ddTHH:mm:ss")
 
 Invoke-RestMethod `
     "$base/disponibilidade/vagas?aeroporto=POA&inicio=$consultaInicio&fim=$consultaFim" |
     ConvertTo-Json -Depth 10
 ```
 
-**Resultado esperado:** a vaga 11 aparece em `vagasOcupadas` nos intervalos efetivamente reservados para o pouso.
+**Resultado esperado:** a vaga 11 aparece em `vagasOcupadas`, pois o intervalo consultado abrange a chegada e a permanência da aeronave no aeroporto.
 
-## 14. Consultar o plano aprovado
+## 14. Consultar os planos
+
+A consulta individual retorna dois objetos principais:
+
+- `plano`: identificação, piloto, aeronave, origem, destino, partida e situação.
+- `trechos`: aerovias, altitudes e horários do percurso.
+
+Consulte o primeiro plano:
 
 ```powershell
-Invoke-RestMethod "$base/planos/$id2" |
-    ConvertTo-Json -Depth 10
+$detalhe1 = Invoke-RestMethod "$base/planos/$id1"
+
+$detalhe1.plano |
+    Select-Object id, situacao, origem, destino
 ```
 
-**Resultado esperado:** detalhes do plano e de seu trecho, com situação `APROVADO`.
+Consulte o segundo plano:
+
+```powershell
+$detalhe2 = Invoke-RestMethod "$base/planos/$id2"
+
+$detalhe2.plano |
+    Select-Object id, situacao, origem, destino
+
+$detalhe2.trechos |
+    Format-Table aerovia, altitude, entrada, chegada
+```
+
+**Resultado esperado:** o primeiro plano está `CANCELADO` e o segundo está `APROVADO`.
 
 ## 15. Verificar a persistência
 
-Pare a aplicação com `Ctrl+C`.
+Pare a aplicação com `Ctrl+C` no terminal do servidor.
 
 Inicie novamente:
 
@@ -339,18 +376,52 @@ Inicie novamente:
 mvn spring-boot:run
 ```
 
-Em outro terminal, consulte o plano criado:
+Após a inicialização, volte ao terminal PowerShell utilizado na demonstração.
+
+Se estiver utilizando um terminal novo, defina novamente a URL da API:
 
 ```powershell
 $base = "http://localhost:8080/api"
+```
 
-Invoke-RestMethod "$base/planos/$id2" |
+**Importante:** os identificadores `$id1` e `$id2` ficam armazenados apenas na sessão PowerShell em que foram definidos. Se abrir um terminal novo, atribua os IDs retornados durante a demonstração.
+
+Por exemplo, na execução realizada durante o desenvolvimento:
+
+```powershell
+$id1 = 8
+$id2 = 9
+```
+
+Consulte os dois planos:
+
+```powershell
+$planoCancelado = Invoke-RestMethod "$base/planos/$id1"
+$planoAprovado = Invoke-RestMethod "$base/planos/$id2"
+
+$planoCancelado.plano |
+    Select-Object id, situacao, origem, destino
+
+$planoAprovado.plano |
+    Select-Object id, situacao, origem, destino
+```
+
+**Resultado esperado:** o primeiro plano permanece `CANCELADO` e o segundo permanece `APROVADO` após o reinício.
+
+Confirme também a persistência da reserva da altitude:
+
+```powershell
+$inicio = $data
+$fim = ([datetime]$data).AddHours(1).ToString("yyyy-MM-ddTHH:mm:ss")
+
+Invoke-RestMethod `
+    "$base/disponibilidade/aerovias?aerovia=R8&inicio=$inicio&fim=$fim" |
     ConvertTo-Json -Depth 10
 ```
 
-**Resultado esperado:** o plano continua cadastrado e aprovado após reiniciar a aplicação.
+**Resultado esperado:** a altitude de 30.000 pés continua ocupada.
 
-Também é possível consultar novamente a disponibilidade da aerovia e das vagas, confirmando que as reservas permanecem registradas.
+Se estiver utilizando uma nova sessão PowerShell, redefina também `$data` com a data e hora utilizadas na criação dos planos.
 
 ## 16. Executar os testes automatizados
 
@@ -375,3 +446,4 @@ BUILD SUCCESS
 - Os dados iniciais não são excluídos durante a demonstração.
 - Caso a data escolhida já contenha reservas, selecione outro dia futuro.
 - As regras de disponibilidade são avaliadas por slots horários, considerando qualquer fração de hora utilizada.
+- Os exemplos de trechos utilizam `ConvertTo-Json -InputObject @(...)` para preservar o formato de lista exigido pela API.
