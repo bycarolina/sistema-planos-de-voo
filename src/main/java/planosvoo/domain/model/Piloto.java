@@ -7,7 +7,7 @@ public class Piloto {
     private String nome;
 
     public Piloto(Long identificador, String nome) {
-        if (identificador == null || identificador <= 0) {
+        if (identificador != null && identificador <= 0) {
             throw new IllegalArgumentException(
                 "O identificador do piloto deve ser positivo."
             );
