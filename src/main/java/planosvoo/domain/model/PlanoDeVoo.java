@@ -25,7 +25,7 @@ public class PlanoDeVoo {
         Aeroporto destino,
         LocalDateTime dataHoraPartida
     ) {
-        if (identificador == null || identificador <= 0) {
+        if (identificador != null && identificador <= 0) {
             throw new IllegalArgumentException(
                 "O identificador deve ser positivo."
             );
