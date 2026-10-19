@@ -17,6 +17,11 @@ import planosvoo.application.ports.out.PilotoRepositoryPort;
 import planosvoo.domain.model.Aeroporto;
 import planosvoo.domain.model.Aerovia;
 import planosvoo.domain.model.Piloto;
+import planosvoo.application.ports.out.AeronaveRepositoryPort;
+import planosvoo.domain.model.Aeronave;
+import planosvoo.domain.model.AeronaveParticular;
+import planosvoo.domain.model.AeronavePassageiros;
+import planosvoo.domain.model.AeronaveCarga;
 
 @RestController
 @RequestMapping("/api")
@@ -25,15 +30,18 @@ public class CadastroController {
         private final AeroportoRepositoryPort aeroportos;
         private final AeroviaRepositoryPort aerovias;
         private final PilotoRepositoryPort pilotos;
+        private final AeronaveRepositoryPort aeronaves;
 
         public CadastroController(
                         AeroportoRepositoryPort aeroportos,
                         AeroviaRepositoryPort aerovias,
-                        PilotoRepositoryPort pilotos) {
+                        PilotoRepositoryPort pilotos,
+                        AeronaveRepositoryPort aeronaves) {
 
                 this.aeroportos = aeroportos;
                 this.aerovias = aerovias;
                 this.pilotos = pilotos;
+                this.aeronaves = aeronaves;
         }
 
         public record NovoAeroporto(
@@ -51,6 +59,68 @@ public class CadastroController {
 
         public record NovoPiloto(
                         String nome) {
+        }
+
+        public record NovaAeronave(
+                        String prefixo,
+                        String tipo,
+                        double velocidadeCruzeiro,
+                        double autonomia,
+                        String empresaManutencao,
+                        String companhiaAerea,
+                        Integer capacidadePassageiros,
+                        Double capacidadeToneladas) {
+        }
+
+        @PostMapping("/aeronaves")
+        @ResponseStatus(HttpStatus.CREATED)
+        public Map<String, Object> cadastrarAeronave(
+                        @RequestBody NovaAeronave dados) {
+
+                if (dados.tipo() == null || dados.tipo().isBlank()) {
+                        throw new IllegalArgumentException(
+                                        "O tipo da aeronave é obrigatório.");
+                }
+
+                Aeronave aeronave;
+
+                switch (dados.tipo().trim().toUpperCase()) {
+
+                        case "PARTICULAR" -> aeronave = new AeronaveParticular(
+                                        dados.prefixo(),
+                                        dados.velocidadeCruzeiro(),
+                                        dados.autonomia(),
+                                        dados.empresaManutencao());
+
+                        case "PASSAGEIROS" -> aeronave = new AeronavePassageiros(
+                                        dados.prefixo(),
+                                        dados.velocidadeCruzeiro(),
+                                        dados.autonomia(),
+                                        dados.companhiaAerea(),
+                                        dados.capacidadePassageiros() == null
+                                                        ? 0
+                                                        : dados.capacidadePassageiros());
+
+                        case "CARGA" -> aeronave = new AeronaveCarga(
+                                        dados.prefixo(),
+                                        dados.velocidadeCruzeiro(),
+                                        dados.autonomia(),
+                                        dados.companhiaAerea(),
+                                        dados.capacidadeToneladas() == null
+                                                        ? 0
+                                                        : dados.capacidadeToneladas());
+
+                        default -> throw new IllegalArgumentException(
+                                        "Tipo de aeronave inválido: " + dados.tipo());
+                }
+
+                Aeronave salva = aeronaves.salvar(aeronave);
+
+                return Map.of(
+                                "prefixo", salva.getPrefixo(),
+                                "tipo", dados.tipo().trim().toUpperCase(),
+                                "velocidadeCruzeiro", salva.getVelocidadeCruzeiro(),
+                                "autonomia", salva.getAutonomia());
         }
 
         @PostMapping("/aeroportos")
