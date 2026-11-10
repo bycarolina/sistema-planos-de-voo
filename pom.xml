@@ -5,6 +5,8 @@
  <groupId>br.edu.planosvoo</groupId><artifactId>sistema-planos-de-voo</artifactId><version>0.0.1-SNAPSHOT</version>
  <name>sistema-planos-de-voo</name><properties><java.version>21</java.version></properties>
  <dependencies>
+ <dependency>
+    <groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webmvc-ui</artifactId><version>3.0.0</version></dependency>
   <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId></dependency>
   <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>
   <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-flyway</artifactId></dependency>
