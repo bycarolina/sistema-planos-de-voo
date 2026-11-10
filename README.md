@@ -15,6 +15,7 @@ O projeto utiliza **arquitetura hexagonal (Ports and Adapters)**, separando as r
 - H2 Database
 - Flyway
 - JUnit 5
+- Springdoc OpenAPI 3.0.0 e Swagger UI
 
 ## Arquitetura
 
@@ -151,6 +152,30 @@ Na primeira execução, o Flyway criará o esquema e carregará os dados iniciai
 
 Para encerrar o servidor, pressione `Ctrl + C`.
 
+### Documentação interativa (Swagger UI)
+
+Com a aplicação em execução, abra no navegador:
+
+- **Swagger UI:** http://localhost:8080/swagger-ui/index.html
+- **Especificação OpenAPI (JSON):** http://localhost:8080/v3/api-docs
+
+O Swagger UI permite consultar os endpoints e enviar requisições de teste diretamente pelo navegador. Para testar, expanda uma operação, clique em **Try it out**, preencha os parâmetros ou o corpo JSON e selecione **Execute**. Observe o código HTTP e o corpo da resposta.
+
+**Atenção:** as operações POST e PUT modificam o banco H2 local; os dados persistem após reiniciar a aplicação.
+
+### Compilar e executar os testes
+
+```bash
+mvn clean test
+```
+
+Para gerar o executável e iniciá-lo, como alternativa ao `mvn spring-boot:run`:
+
+```bash
+mvn clean package
+java -jar target/sistema-planos-de-voo-0.0.1-SNAPSHOT.jar
+```
+
 ## API REST
 
 ### Consultas
@@ -279,6 +304,14 @@ Foi verificado manualmente o seguinte fluxo pela API REST:
 10. Aprovação do segundo plano.
 
 Esse cenário demonstra a consistência das regras de disponibilidade, aprovação e cancelamento.
+
+## Documentação complementar
+
+- [Documentação da API](docs/api.md)
+- [Roteiro de demonstração](docs/demonstracao.md)
+- [Decisões arquiteturais](docs/decisoes-arquiteturais.md)
+- [Diagramas C4](docs/c4/contexto.md)
+- [Diagrama de classes](docs/uml/classes.md)
 
 ## Versionamento
 

@@ -11,6 +11,14 @@ As requisições que enviam dados utilizam `Content-Type: application/json`.
 
 As datas e horas são representadas no formato ISO 8601, por exemplo `2026-11-20T15:00:00`.
 
+## Documentação interativa com Swagger UI
+
+Com o servidor iniciado, acesse **http://localhost:8080/swagger-ui/index.html**. A descrição OpenAPI em JSON está disponível em **http://localhost:8080/v3/api-docs**.
+
+No Swagger UI, expanda a operação desejada, clique em **Try it out**, preencha os campos e clique em **Execute**. A interface mostra a URL solicitada, o código HTTP e a resposta da API. Operações de escrita modificam o banco local persistente.
+
+O Swagger é uma interface de documentação e testes; não substitui a API REST nem representa um frontend de negócio.
+
 ## 1. Cadastros
 
 ### POST /api/aeroportos

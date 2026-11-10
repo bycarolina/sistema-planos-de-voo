@@ -130,3 +130,18 @@ Este documento registra as principais decisões de arquitetura adotadas no desen
 - Menor escopo de implementação.
 - Possibilidade de testar com PowerShell, Postman ou outros clientes HTTP.
 - Necessidade de documentar os endpoints e os formatos das requisições.
+
+## ADR-010 — Documentação interativa com OpenAPI e Swagger UI
+
+**Status:** Aceita
+
+**Contexto:** O sistema disponibiliza endpoints REST com diferentes operações, parâmetros e corpos JSON. A equipe precisa consultar e testar a API durante o desenvolvimento e a apresentação, sem construir um frontend de negócio.
+
+**Decisão:** Integrar Springdoc OpenAPI (`springdoc-openapi-starter-webmvc-ui`, versão 3.0.0) à aplicação Spring Boot, disponibilizando a especificação OpenAPI e a interface Swagger UI.
+
+**Consequências:**
+- Documentação interativa acessível em `/swagger-ui/index.html`.
+- Especificação OpenAPI em `/v3/api-docs`.
+- Possibilidade de executar requisições diretamente no navegador e inspecionar códigos HTTP e respostas.
+- Manutenção do escopo de backend definido na ADR-009: Swagger UI é uma ferramenta de documentação e testes, não uma interface de negócio.
+- Necessidade de manter a dependência Springdoc compatível com a versão do Spring Boot.

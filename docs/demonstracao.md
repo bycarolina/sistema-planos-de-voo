@@ -5,7 +5,13 @@
 
 Este documento apresenta um roteiro de demonstração das funcionalidades principais da API REST.
 
-Os exemplos utilizam PowerShell e pressupõem que a aplicação esteja disponível em `http://localhost:8080`.
+O roteiro pode ser executado pelo **Swagger UI** ou pelo **PowerShell**. Os exemplos de comandos abaixo utilizam PowerShell e pressupõem que a aplicação esteja disponível em `http://localhost:8080`.
+
+**Swagger UI:** http://localhost:8080/swagger-ui/index.html
+
+No Swagger, expanda o endpoint, clique em **Try it out**, preencha o corpo JSON ou os parâmetros e clique em **Execute**. Consulte o código HTTP e a resposta. Para as etapas de criação e atualização, utilize os exemplos JSON em [api.md](api.md). Guarde os IDs retornados para usá-los nas etapas seguintes. A sequência do cenário é a mesma descrita abaixo; o PowerShell automatiza a criação de datas e a reutilização dos IDs.
+
+**Antes da apresentação:** execute o cenário em uma data futura sem reservas prévias. Como o H2 persiste os dados em arquivo, repetições podem encontrar planos de demonstrações anteriores.
 
 O roteiro demonstra:
 
@@ -19,6 +25,18 @@ O roteiro demonstra:
 8. Aprovação de um plano após a liberação dos recursos.
 9. Consulta de disponibilidade de vagas.
 10. Verificação da persistência.
+
+## Roteiro curto para apresentação com Swagger
+
+1. **GET `/api/aeroportos` e GET `/api/aerovias`:** mostrar os dados iniciais.
+2. **POST `/api/planos`:** criar um plano de FLN para POA com data futura; anotar o ID.
+3. **PUT `/api/planos/{id}/trechos`:** cadastrar a aerovia R8, altitude 30000, pouso e vaga 10.
+4. **GET `/api/planos/{id}/validacao`:** mostrar `valido: true` e **POST `/api/planos/{id}/aprovar`**.
+5. **POST `/api/planos`:** criar outro plano no mesmo horário e aerovia, com outra aeronave e vaga 11; cadastrar o mesmo trecho.
+6. **GET `/api/planos/{id}/validacao`:** mostrar o conflito; tentar aprovar e observar HTTP 409.
+7. **POST `/api/planos/{id}/cancelar`:** cancelar o primeiro plano; validar e aprovar o segundo.
+
+Os valores de exemplo e as restrições estão documentados em [api.md](api.md). Para reproduzir o cenário completo com horários dinâmicos, consultas de disponibilidade e persistência, siga os comandos PowerShell abaixo.
 
 ## 1. Iniciar a aplicação
 
