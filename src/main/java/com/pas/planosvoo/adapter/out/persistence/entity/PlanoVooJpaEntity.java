@@ -22,13 +22,11 @@ public class PlanoVooJpaEntity {
     @JoinColumn(name = "aeronave_prefixo", nullable = false)
     private AeronaveJpaEntity aeronave;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "origem_codigo", nullable = false)
-    private AeroportoJpaEntity origem;
+    @Column(name = "origem_codigo", nullable = false, length = 10)
+    private String origem;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "destino_codigo", nullable = false)
-    private AeroportoJpaEntity destino;
+    @Column(name = "destino_codigo", nullable = false, length = 10)
+    private String destino;
 
     @Column(name = "data_hora_partida", nullable = false)
     private LocalDateTime dataHoraPartida;
@@ -49,10 +47,10 @@ public class PlanoVooJpaEntity {
     public void setPiloto(PilotoJpaEntity piloto) { this.piloto = piloto; }
     public AeronaveJpaEntity getAeronave() { return aeronave; }
     public void setAeronave(AeronaveJpaEntity aeronave) { this.aeronave = aeronave; }
-    public AeroportoJpaEntity getOrigem() { return origem; }
-    public void setOrigem(AeroportoJpaEntity origem) { this.origem = origem; }
-    public AeroportoJpaEntity getDestino() { return destino; }
-    public void setDestino(AeroportoJpaEntity destino) { this.destino = destino; }
+    public String getOrigem() { return origem; }
+    public void setOrigem(String origem) { this.origem = origem; }
+    public String getDestino() { return destino; }
+    public void setDestino(String destino) { this.destino = destino; }
     public LocalDateTime getDataHoraPartida() { return dataHoraPartida; }
     public void setDataHoraPartida(LocalDateTime dataHoraPartida) { this.dataHoraPartida = dataHoraPartida; }
     public SituacaoPlano getSituacao() { return situacao; }

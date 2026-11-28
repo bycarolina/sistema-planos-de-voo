@@ -4,11 +4,37 @@ import com.pas.planosvoo.adapter.out.persistence.entity.*;
 import com.pas.planosvoo.domain.model.*;
 import com.pas.planosvoo.domain.exception.DominioException;
 import com.pas.planosvoo.domain.vo.Trecho;
+import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroportoPort;
+import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroviaPort;
+import com.pas.planosvoo.domain.exception.RecursoNaoEncontradoException;
+import org.springframework.context.annotation.Lazy;
 import java.util.List;
 import org.springframework.stereotype.Component;
 
 @Component
 public class DominioPersistenceMapper {
+
+    private final ConsultaAeroportoPort aeroportoPort;
+    private final ConsultaAeroviaPort aeroviaPort;
+
+    public DominioPersistenceMapper(
+            @Lazy ConsultaAeroportoPort aeroportoPort,
+            @Lazy ConsultaAeroviaPort aeroviaPort) {
+        this.aeroportoPort = aeroportoPort;
+        this.aeroviaPort = aeroviaPort;
+    }
+
+    private Aeroporto buscarAeroporto(String codigo) {
+        return aeroportoPort.buscarPorCodigo(codigo)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "Aeroporto nao encontrado: " + codigo));
+    }
+
+    private Aerovia buscarAerovia(String identificador) {
+        return aeroviaPort.buscarPorIdentificador(identificador)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "Aerovia nao encontrada: " + identificador));
+    }
 
     public Aeroporto toDomain(AeroportoJpaEntity entity) {
         return new Aeroporto(entity.getCodigo(), entity.getNome(), entity.getTotalVagas());
@@ -93,7 +119,7 @@ public class DominioPersistenceMapper {
         List<Trecho> trechos = entity.getTrechos().stream()
                 .map(t -> new Trecho(
                         t.getOrdem(),
-                        toDomain(t.getAerovia()),
+                        buscarAerovia(t.getAerovia()),
                         t.getAltitudePes(),
                         t.getHorarioEntrada(),
                         t.getHorarioChegada(),
@@ -107,8 +133,8 @@ public class DominioPersistenceMapper {
                 entity.getId(),
                 toDomain(entity.getPiloto()),
                 toDomain(entity.getAeronave()),
-                toDomain(entity.getOrigem()),
-                toDomain(entity.getDestino()),
+                buscarAeroporto(entity.getOrigem()),
+                buscarAeroporto(entity.getDestino()),
                 entity.getDataHoraPartida(),
                 entity.getSituacao(),
                 trechos
@@ -120,8 +146,8 @@ public class DominioPersistenceMapper {
         entity.setId(domain.getId());
         entity.setPiloto(toEntity(domain.getPiloto()));
         entity.setAeronave(toEntity(domain.getAeronave()));
-        entity.setOrigem(toEntity(domain.getOrigem()));
-        entity.setDestino(toEntity(domain.getDestino()));
+        entity.setOrigem(domain.getOrigem().getCodigo());
+        entity.setDestino(domain.getDestino().getCodigo());
         entity.setDataHoraPartida(domain.getDataHoraPartida());
         entity.setSituacao(domain.getSituacao());
 
@@ -129,7 +155,7 @@ public class DominioPersistenceMapper {
             TrechoJpaEntity te = new TrechoJpaEntity();
             te.setPlanoVoo(entity);
             te.setOrdem(t.ordem());
-            te.setAerovia(toEntity(t.aerovia()));
+            te.setAerovia(t.aerovia().getIdentificador());
             te.setAltitudePes(t.altitudePes());
             te.setHorarioEntrada(t.horarioEntrada());
             te.setHorarioChegada(t.horarioChegada());

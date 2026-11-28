@@ -3,8 +3,8 @@ package com.pas.planosvoo.application.usecase;
 import com.pas.planosvoo.application.dto.DisponibilidadeAeroportoOutput;
 import com.pas.planosvoo.application.dto.DisponibilidadeAeroviaOutput;
 import com.pas.planosvoo.application.port.in.ConsultarDisponibilidadeUseCase;
-import com.pas.planosvoo.application.port.out.persistence.AeroportoPersistencePort;
-import com.pas.planosvoo.application.port.out.persistence.AeroviaPersistencePort;
+import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroportoPort;
+import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroviaPort;
 import com.pas.planosvoo.application.port.out.persistence.ReservaAeroviaPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.ReservaVagaPersistencePort;
 import com.pas.planosvoo.domain.model.Aeroporto;
@@ -23,14 +23,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ConsultarDisponibilidadeService implements ConsultarDisponibilidadeUseCase {
 
-    private final AeroviaPersistencePort aeroviaPort;
-    private final AeroportoPersistencePort aeroportoPort;
+    private final ConsultaAeroviaPort aeroviaPort;
+    private final ConsultaAeroportoPort aeroportoPort;
     private final ReservaAeroviaPersistencePort reservaAeroviaPort;
     private final ReservaVagaPersistencePort reservaVagaPort;
     private final CalculadorSlotsService calculadorSlots;
 
-    public ConsultarDisponibilidadeService(AeroviaPersistencePort aeroviaPort,
-                                           AeroportoPersistencePort aeroportoPort,
+    public ConsultarDisponibilidadeService(ConsultaAeroviaPort aeroviaPort,
+                                           ConsultaAeroportoPort aeroportoPort,
                                            ReservaAeroviaPersistencePort reservaAeroviaPort,
                                            ReservaVagaPersistencePort reservaVagaPort,
                                            CalculadorSlotsService calculadorSlots) {

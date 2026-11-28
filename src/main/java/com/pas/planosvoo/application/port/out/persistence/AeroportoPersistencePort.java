@@ -1,12 +1,8 @@
 package com.pas.planosvoo.application.port.out.persistence;
 
+import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroportoPort;
 import com.pas.planosvoo.domain.model.Aeroporto;
-import java.util.List;
-import java.util.Optional;
 
-public interface AeroportoPersistencePort {
+public interface AeroportoPersistencePort extends ConsultaAeroportoPort {
     Aeroporto salvar(Aeroporto aeroporto);
-    Optional<Aeroporto> buscarPorCodigo(String codigo);
-    List<Aeroporto> listarTodos();
-    boolean existePorCodigo(String codigo);
 }

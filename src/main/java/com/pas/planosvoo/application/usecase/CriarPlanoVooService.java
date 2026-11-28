@@ -2,7 +2,7 @@ package com.pas.planosvoo.application.usecase;
 
 import com.pas.planosvoo.application.port.in.CriarPlanoVooUseCase;
 import com.pas.planosvoo.application.port.out.persistence.AeronavePersistencePort;
-import com.pas.planosvoo.application.port.out.persistence.AeroportoPersistencePort;
+import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroportoPort;
 import com.pas.planosvoo.application.port.out.persistence.PilotoPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.PlanoVooPersistencePort;
 import com.pas.planosvoo.domain.model.Aeronave;
@@ -21,12 +21,12 @@ public class CriarPlanoVooService implements CriarPlanoVooUseCase {
     private final PlanoVooPersistencePort planoVooPort;
     private final PilotoPersistencePort pilotoPort;
     private final AeronavePersistencePort aeronavePort;
-    private final AeroportoPersistencePort aeroportoPort;
+    private final ConsultaAeroportoPort aeroportoPort;
 
     public CriarPlanoVooService(PlanoVooPersistencePort planoVooPort,
                                 PilotoPersistencePort pilotoPort,
                                 AeronavePersistencePort aeronavePort,
-                                AeroportoPersistencePort aeroportoPort) {
+                                ConsultaAeroportoPort aeroportoPort) {
         this.planoVooPort = planoVooPort;
         this.pilotoPort = pilotoPort;
         this.aeronavePort = aeronavePort;

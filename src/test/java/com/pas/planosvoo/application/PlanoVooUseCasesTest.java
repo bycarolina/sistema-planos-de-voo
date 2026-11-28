@@ -19,6 +19,7 @@ import com.pas.planosvoo.domain.service.AlocadorRecursosService;
 import com.pas.planosvoo.domain.service.CalculadorSlotsService;
 import com.pas.planosvoo.domain.service.ValidadorPlanoVooService;
 import com.pas.planosvoo.domain.vo.Trecho;
+import com.pas.planosvoo.application.port.out.messaging.PublicarPlanoAprovadoPort;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -34,6 +35,7 @@ class PlanoVooUseCasesTest {
     private PlanoVooPersistencePort planoPort;
     private ReservaAeroviaPersistencePort reservaAeroviaPort;
     private ReservaVagaPersistencePort reservaVagaPort;
+    private PublicarPlanoAprovadoPort publicacaoPort;
     private AprovarPlanoVooService aprovarService;
     private CancelarPlanoVooService cancelarService;
 
@@ -44,13 +46,14 @@ class PlanoVooUseCasesTest {
         planoPort = mock(PlanoVooPersistencePort.class);
         reservaAeroviaPort = mock(ReservaAeroviaPersistencePort.class);
         reservaVagaPort = mock(ReservaVagaPersistencePort.class);
+        publicacaoPort = mock(PublicarPlanoAprovadoPort.class);
 
         CalculadorSlotsService calc = new CalculadorSlotsService();
         ValidadorPlanoVooService validador = new ValidadorPlanoVooService(calc);
         AlocadorRecursosService alocador = new AlocadorRecursosService(calc);
 
         aprovarService = new AprovarPlanoVooService(
-                planoPort, validador, alocador, reservaAeroviaPort, reservaVagaPort);
+                planoPort, validador, alocador, reservaAeroviaPort, reservaVagaPort, publicacaoPort);
 
         Clock fixedClock = Clock.fixed(Instant.parse("2026-12-01T10:00:00Z"), ZoneOffset.UTC);
         cancelarService = new CancelarPlanoVooService(
@@ -84,6 +87,7 @@ class PlanoVooUseCasesTest {
         assertEquals(SituacaoPlano.APROVADO, aprovado.getSituacao());
         verify(reservaAeroviaPort, times(1)).salvarTodas(anyList());
         verify(reservaVagaPort, times(1)).salvarTodas(anyList());
+        verify(publicacaoPort, times(1)).publicar(aprovado);
     }
 
     @Test
@@ -95,6 +99,7 @@ class PlanoVooUseCasesTest {
         assertEquals(SituacaoPlano.EM_EDICAO, planoValido.getSituacao());
         verify(reservaAeroviaPort, never()).salvarTodas(anyList());
         verify(reservaVagaPort, never()).salvarTodas(anyList());
+        verifyNoInteractions(publicacaoPort);
     }
 
     @Test

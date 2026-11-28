@@ -2,7 +2,7 @@ package com.pas.planosvoo.application.usecase;
 
 import com.pas.planosvoo.application.dto.TrechoInput;
 import com.pas.planosvoo.application.port.in.DefinirPercursoUseCase;
-import com.pas.planosvoo.application.port.out.persistence.AeroviaPersistencePort;
+import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroviaPort;
 import com.pas.planosvoo.application.port.out.persistence.PlanoVooPersistencePort;
 import com.pas.planosvoo.domain.model.Aerovia;
 import com.pas.planosvoo.domain.model.PlanoVoo;
@@ -19,10 +19,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class DefinirPercursoService implements DefinirPercursoUseCase {
 
     private final PlanoVooPersistencePort planoVooPort;
-    private final AeroviaPersistencePort aeroviaPort;
+    private final ConsultaAeroviaPort aeroviaPort;
 
     public DefinirPercursoService(PlanoVooPersistencePort planoVooPort,
-                                  AeroviaPersistencePort aeroviaPort) {
+                                  ConsultaAeroviaPort aeroviaPort) {
         this.planoVooPort = planoVooPort;
         this.aeroviaPort = aeroviaPort;
     }

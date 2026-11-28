@@ -1,4 +1,4 @@
-# Sistema de Gestão de Planos de Voo — Backend REST (Parte 1)
+# Sistema de Gestão de Planos de Voo — Backend REST
 
 Backend desenvolvido em **Java 17+** e **Spring Boot 3**, estruturado segundo **Arquitetura Hexagonal (Ports & Adapters)**, **Domain-Driven Design (DDD)** e princípios **SOLID**.
 
@@ -7,16 +7,18 @@ Backend desenvolvido em **Java 17+** e **Spring Boot 3**, estruturado segundo **
 ```text
 com.pas.planosvoo
 ├── adapter
-│   ├── in.web                  # Adaptador de entrada REST (controllers finos, DTOs, @RestControllerAdvice)
+│   ├── in.rest                  # Adaptador de entrada REST (controllers finos, DTOs, @RestControllerAdvice)
+│   ├── out.messaging           # Adaptador de publicacao provisoria
 │   └── out.persistence         # Adaptador de saída JPA (entities JPA, Spring repositories, mappers, adapters)
 ├── application
 │   ├── dto                     # Objetos de entrada/saída dos casos de uso
 │   ├── port
 │   │   ├── in                  # Portas de entrada (interfaces dos Casos de Uso)
-│   │   └── out.persistence     # Portas de saída de persistência (interfaces implementadas pelos adapters)
+│   │   ├── out.messaging           # Adaptador de publicacao provisoria
+│   └── out.persistence     # Portas de saída de persistência (interfaces implementadas pelos adapters)
 │   └── usecase                 # Implementação transacional dos Casos de Uso
 ├── domain                      # Núcleo puro em Java (sem dependências de Spring ou JPA)
-│   ├── entities                # Entidades de domínio (PlanoVoo, Aeronave*, Aeroporto, Aerovia, Piloto, Reservas)
+│   ├── model                   # Entidades de domínio (PlanoVoo, Aeronave*, Aeroporto, Aerovia, Piloto, Reservas)
 │   ├── vo                      # Value Objects imutáveis (Trecho, SlotHorario)
 │   ├── enums                   # Enumerações de domínio (SituacaoPlano, TipoPassagem)
 │   ├── policy                  # Regras polimórficas por categoria de aeronave (Strategy / OCP)
@@ -61,3 +63,24 @@ mvn spring-boot:run
 - **Modelo de Domínio UML (PlantUML):** `docs/uml/modelo_dominio.puml`
 - **Diagramas C4 (Contexto, Contêineres, Componentes):** `docs/c4/`
 - **Registro de Decisões Arquiteturais (ADRs):** `docs/adr/decisoes-arquiteturais.md`
+
+## Parte 2 - Etapa 1: Preparação para Microsserviços
+
+O backend permanece monolítico, com contratos explícitos para
+consulta da rede aérea e comunicação das aprovações.
+
+Documentação da etapa: [Preparação do monólito](docs/etapa1-preparacao-monolito.md).
+
+### Adequação de bancos existentes da Parte 1
+
+Para bancos já inicializados na versão anterior, com o backend
+parado e o PostgreSQL em execução, executar no PowerShell:
+
+```powershell
+Get-Content "scripts/desacoplar-rede-aerea.sql" | docker exec -i planos-voo-db psql -U pas_user -d planos_voo -v ON_ERROR_STOP=1
+```
+
+O script remove os relacionamentos de banco substituídos por
+identificadores, sem excluir planos, cadastros ou reservas.
+
+Para bancos novos, não é necessário executar o script.

@@ -20,9 +20,8 @@ public class TrechoJpaEntity {
     @Column(nullable = false)
     private int ordem;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "aerovia_id", nullable = false)
-    private AeroviaJpaEntity aerovia;
+    @Column(name = "aerovia_id", nullable = false, length = 20)
+    private String aerovia;
 
     @Column(name = "altitude_pes", nullable = false)
     private int altitudePes;
@@ -51,8 +50,8 @@ public class TrechoJpaEntity {
     public void setPlanoVoo(PlanoVooJpaEntity planoVoo) { this.planoVoo = planoVoo; }
     public int getOrdem() { return ordem; }
     public void setOrdem(int ordem) { this.ordem = ordem; }
-    public AeroviaJpaEntity getAerovia() { return aerovia; }
-    public void setAerovia(AeroviaJpaEntity aerovia) { this.aerovia = aerovia; }
+    public String getAerovia() { return aerovia; }
+    public void setAerovia(String aerovia) { this.aerovia = aerovia; }
     public int getAltitudePes() { return altitudePes; }
     public void setAltitudePes(int altitudePes) { this.altitudePes = altitudePes; }
     public LocalDateTime getHorarioEntrada() { return horarioEntrada; }
