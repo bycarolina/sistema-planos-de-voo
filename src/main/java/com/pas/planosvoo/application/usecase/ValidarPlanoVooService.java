@@ -4,7 +4,7 @@ import com.pas.planosvoo.application.port.in.ValidarPlanoVooUseCase;
 import com.pas.planosvoo.application.port.out.persistence.PlanoVooPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.ReservaAeroviaPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.ReservaVagaPersistencePort;
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.exception.RecursoNaoEncontradoException;
 import com.pas.planosvoo.domain.service.ResultadoValidacao;
 import com.pas.planosvoo.domain.service.ValidadorPlanoVooService;

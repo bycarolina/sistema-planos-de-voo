@@ -12,7 +12,7 @@
 - **Justificativa:** Evita lógica de negócio nos controllers, isola o núcleo de domínio e facilita a evolução futura para microsserviços (Parte 2) pela simples substituição ou adição de adaptadores de entrada/saída (ex.: mensageria).
 
 ## ADR-02: Padrão Strategy (`RegraOperacaoAeronave`) para Categorias de Aeronaves
-- **Decisão Adotada:** Isolar as restrições operacionais de cada categoria de aeronave por meio da interface `RegraOperacaoAeronave`, vinculada polimorficamente às subclasses de `Aeronave` em `domain.entities`.
+- **Decisão Adotada:** Isolar as restrições operacionais de cada categoria de aeronave por meio da interface `RegraOperacaoAeronave`, vinculada polimorficamente às subclasses de `Aeronave` em `domain.model`.
 - **Alternativas Consideradas:** Estruturas condicionais (`if/switch`) centralizadas no `ValidadorPlanoVooService`.
 - **Justificativa:** Atende ao princípio Aberto-Fechado (OCP), permitindo incorporar novas categorias ou regras complexas (faixas de altitude, janelas horárias, restrições combinadas) sem modificar o motor de validação existente.
 

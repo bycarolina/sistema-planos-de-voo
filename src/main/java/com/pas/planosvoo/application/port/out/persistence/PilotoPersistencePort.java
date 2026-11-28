@@ -1,6 +1,6 @@
 package com.pas.planosvoo.application.port.out.persistence;
 
-import com.pas.planosvoo.domain.entities.Piloto;
+import com.pas.planosvoo.domain.model.Piloto;
 import java.util.List;
 import java.util.Optional;
 

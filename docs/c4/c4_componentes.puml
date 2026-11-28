@@ -9,7 +9,7 @@ Container_Boundary(api, "Backend API REST (Spring Boot)") {
   Component(inputPorts, "Input Ports (application.port.in)", "Interfaces Java", "Contratos explícitos dos casos de uso da aplicação.")
   Component(usecases, "Application Use Cases (application.usecase)", "Spring @Service / @Transactional", "Orquestram fluxos, transações atômicas e acessam apenas as Portas de Saída.")
   Component(outputPorts, "Persistence Output Ports (application.port.out.persistence)", "Interfaces Java", "Interfaces segregadas de persistência (DIP/ISP).")
-  Component(domainCore, "Domain Core (domain.entities, vo, policy, service)", "Java Puro", "Entidades ricas, Value Objects, políticas por categoria de aeronave e motor de validação/slots.")
+  Component(domainCore, "Domain Core (domain.model, vo, policy, service)", "Java Puro", "Entidades ricas, Value Objects, políticas por categoria de aeronave e motor de validação/slots.")
   Component(persistenceAdapter, "Persistence Adapter (adapter.out.persistence)", "Spring Data JPA", "Implementa as Portas de Saída em application.port.out.persistence e mapeia JPA Entities.")
 }
 

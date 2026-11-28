@@ -1,6 +1,6 @@
 package com.pas.planosvoo.application.port.out.persistence;
 
-import com.pas.planosvoo.domain.entities.Aerovia;
+import com.pas.planosvoo.domain.model.Aerovia;
 import java.util.List;
 import java.util.Optional;
 

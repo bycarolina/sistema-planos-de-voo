@@ -7,7 +7,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.pas.planosvoo.domain.entities.*;
+import com.pas.planosvoo.domain.model.*;
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import com.pas.planosvoo.domain.service.CalculadorSlotsService;
 import com.pas.planosvoo.domain.service.ResultadoValidacao;

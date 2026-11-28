@@ -4,7 +4,7 @@ import com.pas.planosvoo.application.dto.CadastrarAeronaveCommand;
 import com.pas.planosvoo.application.dto.TrechoInput;
 import com.pas.planosvoo.application.port.in.*;
 import com.pas.planosvoo.application.port.out.persistence.AeroportoPersistencePort;
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

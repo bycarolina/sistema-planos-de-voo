@@ -1,6 +1,6 @@
 package com.pas.planosvoo.application.port.in;
 
-import com.pas.planosvoo.domain.entities.Aerovia;
+import com.pas.planosvoo.domain.model.Aerovia;
 import java.util.List;
 
 public interface GerenciarAeroviaUseCase {

@@ -1,7 +1,7 @@
 package com.pas.planosvoo.application.port.in;
 
 import com.pas.planosvoo.application.dto.CadastrarAeronaveCommand;
-import com.pas.planosvoo.domain.entities.Aeronave;
+import com.pas.planosvoo.domain.model.Aeronave;
 import java.util.List;
 
 public interface GerenciarAeronaveUseCase {

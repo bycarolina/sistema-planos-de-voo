@@ -1,6 +1,6 @@
 package com.pas.planosvoo.application.port.out.persistence;
 
-import com.pas.planosvoo.domain.entities.ReservaAerovia;
+import com.pas.planosvoo.domain.model.ReservaAerovia;
 import com.pas.planosvoo.domain.vo.SlotHorario;
 import java.util.List;
 import java.util.Set;

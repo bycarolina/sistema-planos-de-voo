@@ -1,9 +1,9 @@
 package com.pas.planosvoo.adapter.in.rest.dto;
 
-import com.pas.planosvoo.domain.entities.Aeronave;
-import com.pas.planosvoo.domain.entities.AeronaveComercialCarga;
-import com.pas.planosvoo.domain.entities.AeronaveComercialPassageiros;
-import com.pas.planosvoo.domain.entities.AeronaveParticular;
+import com.pas.planosvoo.domain.model.Aeronave;
+import com.pas.planosvoo.domain.model.AeronaveComercialCarga;
+import com.pas.planosvoo.domain.model.AeronaveComercialPassageiros;
+import com.pas.planosvoo.domain.model.AeronaveParticular;
 
 public record AeronaveResponse(
         String prefixo,

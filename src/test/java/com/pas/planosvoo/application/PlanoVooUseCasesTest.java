@@ -11,7 +11,7 @@ import com.pas.planosvoo.application.port.out.persistence.ReservaAeroviaPersiste
 import com.pas.planosvoo.application.port.out.persistence.ReservaVagaPersistencePort;
 import com.pas.planosvoo.application.usecase.AprovarPlanoVooService;
 import com.pas.planosvoo.application.usecase.CancelarPlanoVooService;
-import com.pas.planosvoo.domain.entities.*;
+import com.pas.planosvoo.domain.model.*;
 import com.pas.planosvoo.domain.enums.SituacaoPlano;
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import com.pas.planosvoo.domain.exception.DominioException;

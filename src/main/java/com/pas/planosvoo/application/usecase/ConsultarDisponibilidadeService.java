@@ -7,8 +7,8 @@ import com.pas.planosvoo.application.port.out.persistence.AeroportoPersistencePo
 import com.pas.planosvoo.application.port.out.persistence.AeroviaPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.ReservaAeroviaPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.ReservaVagaPersistencePort;
-import com.pas.planosvoo.domain.entities.Aeroporto;
-import com.pas.planosvoo.domain.entities.Aerovia;
+import com.pas.planosvoo.domain.model.Aeroporto;
+import com.pas.planosvoo.domain.model.Aerovia;
 import com.pas.planosvoo.domain.exception.RecursoNaoEncontradoException;
 import com.pas.planosvoo.domain.policy.RegraOperacaoAeronave;
 import com.pas.planosvoo.domain.service.CalculadorSlotsService;

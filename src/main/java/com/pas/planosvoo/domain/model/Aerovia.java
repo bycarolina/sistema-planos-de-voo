@@ -1,4 +1,4 @@
-package com.pas.planosvoo.domain.entities;
+package com.pas.planosvoo.domain.model;
 
 import com.pas.planosvoo.domain.exception.DominioException;
 import java.time.Duration;

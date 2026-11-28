@@ -1,7 +1,7 @@
 package com.pas.planosvoo.application.port.in;
 
 import com.pas.planosvoo.application.dto.TrechoInput;
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import java.util.List;
 import java.util.UUID;
 

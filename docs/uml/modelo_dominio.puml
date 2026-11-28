@@ -16,7 +16,7 @@ package "domain.enums" {
   }
 }
 
-package "domain.entities" {
+package "domain.model" {
   class Aeroporto <<Entity>> {
     - codigo : String
     - nome : String

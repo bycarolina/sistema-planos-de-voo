@@ -2,7 +2,7 @@ package com.pas.planosvoo.application.usecase;
 
 import com.pas.planosvoo.application.port.in.ConsultarPlanoVooUseCase;
 import com.pas.planosvoo.application.port.out.persistence.PlanoVooPersistencePort;
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.enums.SituacaoPlano;
 import com.pas.planosvoo.domain.exception.RecursoNaoEncontradoException;
 import java.util.List;

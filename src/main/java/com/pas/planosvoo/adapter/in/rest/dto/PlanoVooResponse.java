@@ -1,6 +1,6 @@
 package com.pas.planosvoo.adapter.in.rest.dto;
 
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.enums.SituacaoPlano;
 import java.time.LocalDateTime;
 import java.util.List;

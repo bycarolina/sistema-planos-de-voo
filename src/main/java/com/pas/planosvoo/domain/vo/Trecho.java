@@ -1,6 +1,6 @@
 package com.pas.planosvoo.domain.vo;
 
-import com.pas.planosvoo.domain.entities.Aerovia;
+import com.pas.planosvoo.domain.model.Aerovia;
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import com.pas.planosvoo.domain.exception.DominioException;
 import java.time.LocalDateTime;

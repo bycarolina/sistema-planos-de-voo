@@ -1,7 +1,7 @@
 package com.pas.planosvoo.adapter.out.persistence.mapper;
 
 import com.pas.planosvoo.adapter.out.persistence.entity.*;
-import com.pas.planosvoo.domain.entities.*;
+import com.pas.planosvoo.domain.model.*;
 import com.pas.planosvoo.domain.exception.DominioException;
 import com.pas.planosvoo.domain.vo.Trecho;
 import java.util.List;

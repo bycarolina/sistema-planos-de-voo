@@ -3,7 +3,7 @@ package com.pas.planosvoo.adapter.out.persistence.adapter;
 import com.pas.planosvoo.adapter.out.persistence.mapper.DominioPersistenceMapper;
 import com.pas.planosvoo.adapter.out.persistence.repository.SpringPilotoRepository;
 import com.pas.planosvoo.application.port.out.persistence.PilotoPersistencePort;
-import com.pas.planosvoo.domain.entities.Piloto;
+import com.pas.planosvoo.domain.model.Piloto;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;

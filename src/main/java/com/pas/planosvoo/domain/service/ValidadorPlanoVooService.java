@@ -1,9 +1,9 @@
 package com.pas.planosvoo.domain.service;
 
-import com.pas.planosvoo.domain.entities.Aeronave;
-import com.pas.planosvoo.domain.entities.Aeroporto;
-import com.pas.planosvoo.domain.entities.Aerovia;
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.Aeronave;
+import com.pas.planosvoo.domain.model.Aeroporto;
+import com.pas.planosvoo.domain.model.Aerovia;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import com.pas.planosvoo.domain.policy.RegraOperacaoAeronave;
 import com.pas.planosvoo.domain.vo.SlotHorario;

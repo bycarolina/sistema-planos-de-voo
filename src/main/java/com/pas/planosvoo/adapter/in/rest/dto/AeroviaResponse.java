@@ -1,6 +1,6 @@
 package com.pas.planosvoo.adapter.in.rest.dto;
 
-import com.pas.planosvoo.domain.entities.Aerovia;
+import com.pas.planosvoo.domain.model.Aerovia;
 
 public record AeroviaResponse(
         String identificador,

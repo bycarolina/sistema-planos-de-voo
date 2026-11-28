@@ -5,10 +5,10 @@ import com.pas.planosvoo.application.port.out.persistence.AeronavePersistencePor
 import com.pas.planosvoo.application.port.out.persistence.AeroportoPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.PilotoPersistencePort;
 import com.pas.planosvoo.application.port.out.persistence.PlanoVooPersistencePort;
-import com.pas.planosvoo.domain.entities.Aeronave;
-import com.pas.planosvoo.domain.entities.Aeroporto;
-import com.pas.planosvoo.domain.entities.Piloto;
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.Aeronave;
+import com.pas.planosvoo.domain.model.Aeroporto;
+import com.pas.planosvoo.domain.model.Piloto;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.exception.RecursoNaoEncontradoException;
 import java.time.LocalDateTime;
 import java.util.UUID;

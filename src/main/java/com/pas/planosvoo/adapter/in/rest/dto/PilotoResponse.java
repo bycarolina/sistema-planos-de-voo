@@ -1,6 +1,6 @@
 package com.pas.planosvoo.adapter.in.rest.dto;
 
-import com.pas.planosvoo.domain.entities.Piloto;
+import com.pas.planosvoo.domain.model.Piloto;
 
 public record PilotoResponse(
         String identificador,

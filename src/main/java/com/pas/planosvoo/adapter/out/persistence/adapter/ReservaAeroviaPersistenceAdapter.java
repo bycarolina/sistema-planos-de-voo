@@ -3,7 +3,7 @@ package com.pas.planosvoo.adapter.out.persistence.adapter;
 import com.pas.planosvoo.adapter.out.persistence.entity.ReservaAeroviaJpaEntity;
 import com.pas.planosvoo.adapter.out.persistence.repository.SpringReservaAeroviaRepository;
 import com.pas.planosvoo.application.port.out.persistence.ReservaAeroviaPersistencePort;
-import com.pas.planosvoo.domain.entities.ReservaAerovia;
+import com.pas.planosvoo.domain.model.ReservaAerovia;
 import com.pas.planosvoo.domain.vo.SlotHorario;
 import java.util.HashSet;
 import java.util.List;

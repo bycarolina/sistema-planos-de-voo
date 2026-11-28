@@ -1,8 +1,8 @@
 package com.pas.planosvoo.domain.service;
 
-import com.pas.planosvoo.domain.entities.PlanoVoo;
-import com.pas.planosvoo.domain.entities.ReservaAerovia;
-import com.pas.planosvoo.domain.entities.ReservaVaga;
+import com.pas.planosvoo.domain.model.PlanoVoo;
+import com.pas.planosvoo.domain.model.ReservaAerovia;
+import com.pas.planosvoo.domain.model.ReservaVaga;
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import com.pas.planosvoo.domain.vo.SlotHorario;
 import com.pas.planosvoo.domain.vo.Trecho;

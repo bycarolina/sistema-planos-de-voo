@@ -3,7 +3,7 @@ package com.pas.planosvoo.adapter.out.persistence.adapter;
 import com.pas.planosvoo.adapter.out.persistence.mapper.DominioPersistenceMapper;
 import com.pas.planosvoo.adapter.out.persistence.repository.SpringPlanoVooRepository;
 import com.pas.planosvoo.application.port.out.persistence.PlanoVooPersistencePort;
-import com.pas.planosvoo.domain.entities.PlanoVoo;
+import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.enums.SituacaoPlano;
 import java.util.List;
 import java.util.Optional;
