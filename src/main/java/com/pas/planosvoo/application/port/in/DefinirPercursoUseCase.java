@@ -6,5 +6,5 @@ import java.util.List;
 import java.util.UUID;
 
 public interface DefinirPercursoUseCase {
-    PlanoVoo executar(UUID planoId, List<TrechoInput> trechosInput);
+    PlanoVoo executar(String username, UUID planoId, List<TrechoInput> trechosInput);
 }

@@ -14,6 +14,9 @@ public class PlanoVooJpaEntity {
     @Id
     private UUID id;
 
+    @Column(name = "criador", nullable = false, length = 100, updatable = false)
+    private String criador;
+
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "piloto_id", nullable = false)
     private PilotoJpaEntity piloto;
@@ -43,6 +46,8 @@ public class PlanoVooJpaEntity {
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
+    public String getCriador() { return criador; }
+    public void setCriador(String criador) { this.criador = criador; }
     public PilotoJpaEntity getPiloto() { return piloto; }
     public void setPiloto(PilotoJpaEntity piloto) { this.piloto = piloto; }
     public AeronaveJpaEntity getAeronave() { return aeronave; }

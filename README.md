@@ -1,4 +1,4 @@
-﻿# Sistema de Gestão de Planos de Voo — Backend REST
+# Sistema de Gestão de Planos de Voo — Backend REST
 
 Backend desenvolvido em **Java 17+** e **Spring Boot 3**, estruturado segundo **Arquitetura Hexagonal (Ports & Adapters)**, **Domain-Driven Design (DDD)** e princípios **SOLID**.
 
@@ -172,5 +172,4 @@ no backend original.
 
 Documentação da etapa: [Gateway e Eureka](docs/etapa2-gateway-eureka.md).
 
-A autenticação, autorização e propriedade dos planos
-permanecem como pendências identificadas.
+O acesso ao sistema é controlado pelo Spring Security. Administradores podem cadastrar usuários, enquanto operadores têm acesso apenas aos próprios planos de voo.

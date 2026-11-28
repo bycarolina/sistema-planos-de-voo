@@ -52,3 +52,9 @@
 - **Alternativas Consideradas:** Atualizar o ambiente para as versões utilizadas no exemplo da disciplina ou implementar mecanismos adicionais de proteção dos endpoints administrativos.
 - **Justificativa:** Preserva a compatibilidade do projeto e evita atualizações desnecessárias. A inspeção administrativa das rotas não constitui requisito obrigatório da Etapa 2.
 - **Consequências:** Os testes do exemplo da disciplina foram adaptados às versões utilizadas no projeto. A inspeção administrativa de rotas em modo somente leitura não foi reproduzida.
+
+## ADR-10: Autenticação e Controle de Acesso
+
+- **Decisão Adotada:** Implementar autenticação com Spring Security e HTTP Basic, utilizando BCrypt para armazenar as senhas.
+- **Funcionamento:** O sistema possui dois perfis: ADMIN e OPERADOR. O administrador pode cadastrar usuários, enquanto os operadores podem consultar e gerenciar seus próprios planos de voo.
+- **Justificativa:** Controlar o acesso às operações do sistema e impedir que um operador consulte ou altere planos pertencentes a outro usuário.

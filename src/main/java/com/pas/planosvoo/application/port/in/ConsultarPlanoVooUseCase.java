@@ -6,6 +6,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ConsultarPlanoVooUseCase {
-    PlanoVoo buscarPorId(UUID id);
-    List<PlanoVoo> listar(SituacaoPlano situacao);
+    PlanoVoo buscarPorId(String username, UUID id);
+    List<PlanoVoo> listar(String username, SituacaoPlano situacao);
 }

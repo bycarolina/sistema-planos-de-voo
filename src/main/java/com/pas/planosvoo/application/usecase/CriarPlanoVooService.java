@@ -35,7 +35,7 @@ public class CriarPlanoVooService implements CriarPlanoVooUseCase {
 
     @Override
     @Transactional
-    public PlanoVoo executar(String pilotoId, String aeronavePrefixo,
+    public PlanoVoo executar(String username, String pilotoId, String aeronavePrefixo,
                              String origemCodigo, String destinoCodigo,
                              LocalDateTime dataHoraPartida) {
         Piloto piloto = pilotoPort.buscarPorIdentificador(pilotoId.trim())
@@ -47,17 +47,18 @@ public class CriarPlanoVooService implements CriarPlanoVooUseCase {
         Aeroporto destino = aeroportoPort.buscarPorCodigo(destinoCodigo.trim().toUpperCase())
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de destino não encontrado: " + destinoCodigo));
 
-        PlanoVoo plano = new PlanoVoo(null, piloto, aeronave, origem, destino, dataHoraPartida);
+        PlanoVoo plano = new PlanoVoo(null, username, piloto, aeronave, origem, destino, dataHoraPartida);
         return planoVooPort.salvar(plano);
     }
 
     @Override
     @Transactional
-    public PlanoVoo atualizarDadosBasicos(UUID planoId, String pilotoId, String aeronavePrefixo,
+    public PlanoVoo atualizarDadosBasicos(String username, UUID planoId, String pilotoId, String aeronavePrefixo,
                                           String origemCodigo, String destinoCodigo,
                                           LocalDateTime dataHoraPartida) {
         PlanoVoo plano = planoVooPort.buscarPorId(planoId)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + planoId));
+        plano.garantirProprietario(username);
         plano.garantirEditavel();
 
         Piloto piloto = pilotoPort.buscarPorIdentificador(pilotoId.trim())

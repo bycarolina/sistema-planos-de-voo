@@ -8,4 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SpringPlanoVooRepository extends JpaRepository<PlanoVooJpaEntity, UUID> {
     List<PlanoVooJpaEntity> findBySituacao(SituacaoPlano situacao);
+
+    List<PlanoVooJpaEntity> findByCriador(String criador);
+    List<PlanoVooJpaEntity> findByCriadorAndSituacao(String criador, SituacaoPlano situacao);
 }

@@ -53,7 +53,7 @@ class ValidadorPlanoVooServiceTest {
         LocalDateTime partida = LocalDateTime.of(2026, 12, 15, 10, 0);
         LocalDateTime chegada = r1.calcularHorarioChegada(partida, 800);
 
-        PlanoVoo plano = new PlanoVoo(null, piloto, pax, poa, fln, partida);
+        PlanoVoo plano = new PlanoVoo(null, "operador1", piloto, pax, poa, fln, partida);
         plano.definirPercurso(List.of(
                 new Trecho(1, r1, 30000, partida, chegada, TipoPassagem.POUSO, 1, 30)
         ));
@@ -68,7 +68,7 @@ class ValidadorPlanoVooServiceTest {
         LocalDateTime partida = LocalDateTime.of(2026, 12, 15, 10, 0);
         LocalDateTime chegada = r2.calcularHorarioChegada(partida, 500);
 
-        PlanoVoo plano = new PlanoVoo(null, piloto, particular, poa, gru, partida);
+        PlanoVoo plano = new PlanoVoo(null, "operador1", piloto, particular, poa, gru, partida);
         plano.definirPercurso(List.of(
                 new Trecho(1, r2, 26000, partida, chegada, TipoPassagem.POUSO, 1, 30)
         ));
@@ -84,7 +84,7 @@ class ValidadorPlanoVooServiceTest {
         LocalDateTime partidaTarde = LocalDateTime.of(2026, 12, 15, 5, 45);
         LocalDateTime chegadaTarde = r1.calcularHorarioChegada(partidaTarde, 800);
 
-        PlanoVoo plano = new PlanoVoo(null, piloto, carga, poa, fln, partidaTarde);
+        PlanoVoo plano = new PlanoVoo(null, "operador1", piloto, carga, poa, fln, partidaTarde);
         plano.definirPercurso(List.of(
                 new Trecho(1, r1, 29000, partidaTarde, chegadaTarde, TipoPassagem.POUSO, 1, 30)
         ));

@@ -43,9 +43,10 @@ public class AprovarPlanoVooService implements AprovarPlanoVooUseCase {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public PlanoVoo executar(UUID planoId) {
+    public PlanoVoo executar(String username, UUID planoId) {
         PlanoVoo plano = planoVooPort.buscarPorId(planoId)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + planoId));
+        plano.garantirProprietario(username);
 
         plano.garantirEditavel();
 

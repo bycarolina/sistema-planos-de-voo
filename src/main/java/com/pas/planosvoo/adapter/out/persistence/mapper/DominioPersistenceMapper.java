@@ -131,6 +131,7 @@ public class DominioPersistenceMapper {
 
         return new PlanoVoo(
                 entity.getId(),
+                entity.getCriador(),
                 toDomain(entity.getPiloto()),
                 toDomain(entity.getAeronave()),
                 buscarAeroporto(entity.getOrigem()),
@@ -144,6 +145,7 @@ public class DominioPersistenceMapper {
     public PlanoVooJpaEntity toEntity(PlanoVoo domain) {
         PlanoVooJpaEntity entity = new PlanoVooJpaEntity();
         entity.setId(domain.getId());
+        entity.setCriador(domain.getCriador());
         entity.setPiloto(toEntity(domain.getPiloto()));
         entity.setAeronave(toEntity(domain.getAeronave()));
         entity.setOrigem(domain.getOrigem().getCodigo());
@@ -168,5 +170,23 @@ public class DominioPersistenceMapper {
         entity.getTrechos().clear();
         entity.getTrechos().addAll(trechosEntities);
         return entity;
+    }
+
+    public UsuarioSistema toDomain(UsuarioSistemaJpaEntity entity) {
+        return new UsuarioSistema(
+                entity.getId(),
+                entity.getUsername(),
+                entity.getSenha(),
+                entity.getPerfil()
+        );
+    }
+
+    public UsuarioSistemaJpaEntity toEntity(UsuarioSistema domain) {
+        return new UsuarioSistemaJpaEntity(
+                domain.getId(),
+                domain.getUsername(),
+                domain.getSenha(),
+                domain.getPerfil()
+        );
     }
 }

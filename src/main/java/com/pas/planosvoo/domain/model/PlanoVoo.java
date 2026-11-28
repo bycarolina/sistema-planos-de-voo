@@ -12,6 +12,7 @@ import java.util.UUID;
 
 public class PlanoVoo {
     private final UUID id;
+    private final String criador;
     private Piloto piloto;
     private Aeronave aeronave;
     private Aeroporto origem;
@@ -20,15 +21,19 @@ public class PlanoVoo {
     private SituacaoPlano situacao;
     private final List<Trecho> trechos;
 
-    public PlanoVoo(UUID id, Piloto piloto, Aeronave aeronave, Aeroporto origem,
+    public PlanoVoo(UUID id, String criador, Piloto piloto, Aeronave aeronave, Aeroporto origem,
                     Aeroporto destino, LocalDateTime dataHoraPartida) {
-        this(id, piloto, aeronave, origem, destino, dataHoraPartida, SituacaoPlano.EM_EDICAO, List.of());
+        this(id, criador, piloto, aeronave, origem, destino, dataHoraPartida, SituacaoPlano.EM_EDICAO, List.of());
     }
 
-    public PlanoVoo(UUID id, Piloto piloto, Aeronave aeronave, Aeroporto origem,
+    public PlanoVoo(UUID id, String criador, Piloto piloto, Aeronave aeronave, Aeroporto origem,
                     Aeroporto destino, LocalDateTime dataHoraPartida,
                     SituacaoPlano situacao, List<Trecho> trechosIniciais) {
         this.id = Objects.requireNonNullElseGet(id, UUID::randomUUID);
+        if (criador == null || criador.isBlank()) {
+            throw new DominioException("O criador do plano e obrigatorio.");
+        }
+        this.criador = criador.trim();
         this.piloto = Objects.requireNonNull(piloto, "O piloto é obrigatório.");
         this.aeronave = Objects.requireNonNull(aeronave, "A aeronave é obrigatória.");
         this.origem = Objects.requireNonNull(origem, "O aeroporto de origem é obrigatório.");
@@ -83,6 +88,7 @@ public class PlanoVoo {
     }
 
     public UUID getId() { return id; }
+    public String getCriador() { return criador; }
     public Piloto getPiloto() { return piloto; }
     public Aeronave getAeronave() { return aeronave; }
     public Aeroporto getOrigem() { return origem; }
@@ -90,4 +96,11 @@ public class PlanoVoo {
     public LocalDateTime getDataHoraPartida() { return dataHoraPartida; }
     public SituacaoPlano getSituacao() { return situacao; }
     public List<Trecho> getTrechos() { return Collections.unmodifiableList(trechos); }
+
+    public void garantirProprietario(String username) {
+        if (!criador.equals(username)) {
+            throw new com.pas.planosvoo.domain.exception.AcessoNegadoException(
+                    "O usuario nao possui acesso a este plano de voo.");
+        }
+    }
 }

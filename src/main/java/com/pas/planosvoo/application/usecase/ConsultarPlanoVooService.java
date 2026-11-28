@@ -21,17 +21,21 @@ public class ConsultarPlanoVooService implements ConsultarPlanoVooUseCase {
 
     @Override
     @Transactional(readOnly = true)
-    public PlanoVoo buscarPorId(UUID id) {
-        return planoVooPort.buscarPorId(id)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + id));
+    public PlanoVoo buscarPorId(String username, UUID id) {
+        PlanoVoo plano = planoVooPort.buscarPorId(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "Plano de voo nao encontrado: " + id));
+
+        plano.garantirProprietario(username);
+        return plano;
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<PlanoVoo> listar(SituacaoPlano situacao) {
+    public List<PlanoVoo> listar(String username, SituacaoPlano situacao) {
         if (situacao == null) {
-            return planoVooPort.listarTodos();
+            return planoVooPort.listarPorCriador(username);
         }
-        return planoVooPort.listarPorSituacao(situacao);
+        return planoVooPort.listarPorCriadorESituacao(username, situacao);
     }
 }

@@ -68,7 +68,7 @@ class PlanoVooUseCasesTest {
         LocalDateTime partida = LocalDateTime.of(2026, 12, 15, 10, 0);
         LocalDateTime chegada = r1.calcularHorarioChegada(partida, 800);
 
-        planoValido = new PlanoVoo(UUID.randomUUID(), piloto, pax, poa, fln, partida);
+        planoValido = new PlanoVoo(UUID.randomUUID(), "operador1", piloto, pax, poa, fln, partida);
         planoValido.definirPercurso(List.of(
                 new Trecho(1, r1, 30000, partida, chegada, TipoPassagem.POUSO, 1, 30)
         ));
@@ -82,7 +82,7 @@ class PlanoVooUseCasesTest {
         when(reservaAeroviaPort.existeReserva(anyString(), anyInt(), any())).thenReturn(false);
         when(reservaVagaPort.existeReserva(anyString(), anyInt(), any())).thenReturn(false);
 
-        PlanoVoo aprovado = aprovarService.executar(planoValido.getId());
+        PlanoVoo aprovado = aprovarService.executar("operador1", planoValido.getId());
 
         assertEquals(SituacaoPlano.APROVADO, aprovado.getSituacao());
         verify(reservaAeroviaPort, times(1)).salvarTodas(anyList());
@@ -95,7 +95,7 @@ class PlanoVooUseCasesTest {
         when(reservaAeroviaPort.existeReserva(anyString(), anyInt(), any())).thenReturn(false);
         when(reservaVagaPort.existeReserva(anyString(), anyInt(), any())).thenReturn(true);
 
-        assertThrows(DominioException.class, () -> aprovarService.executar(planoValido.getId()));
+        assertThrows(DominioException.class, () -> aprovarService.executar("operador1", planoValido.getId()));
         assertEquals(SituacaoPlano.EM_EDICAO, planoValido.getSituacao());
         verify(reservaAeroviaPort, never()).salvarTodas(anyList());
         verify(reservaVagaPort, never()).salvarTodas(anyList());
@@ -106,10 +106,44 @@ class PlanoVooUseCasesTest {
     void deveCancelarPlanoAprovadoFuturoELiberarReservas() {
         planoValido.aprovar();
 
-        PlanoVoo cancelado = cancelarService.executar(planoValido.getId());
+        PlanoVoo cancelado = cancelarService.executar("operador1", planoValido.getId());
 
         assertEquals(SituacaoPlano.CANCELADO, cancelado.getSituacao());
         verify(reservaAeroviaPort, times(1)).removerPorPlanoVooId(planoValido.getId());
         verify(reservaVagaPort, times(1)).removerPorPlanoVooId(planoValido.getId());
+    }
+
+    @Test
+    void naoDeveAprovarPlanoDeOutroUsuario() {
+        assertThrows(
+                com.pas.planosvoo.domain.exception.AcessoNegadoException.class,
+                () -> aprovarService.executar("operador2", planoValido.getId()));
+
+        assertEquals(SituacaoPlano.EM_EDICAO, planoValido.getSituacao());
+
+        verifyNoInteractions(reservaAeroviaPort, reservaVagaPort, publicacaoPort);
+        verify(planoPort, never()).salvar(any());
+    }
+
+    @Test
+    void naoDeveCancelarPlanoDeOutroUsuario() {
+        planoValido.aprovar();
+
+        assertThrows(
+                com.pas.planosvoo.domain.exception.AcessoNegadoException.class,
+                () -> cancelarService.executar("operador2", planoValido.getId()));
+
+        assertEquals(SituacaoPlano.APROVADO, planoValido.getSituacao());
+
+        verifyNoInteractions(reservaAeroviaPort, reservaVagaPort, publicacaoPort);
+        verify(planoPort, never()).salvar(any());
+    }
+
+    @Test
+    void devePermitirAcessoAoProprietario() {
+        assertDoesNotThrow(
+                () -> planoValido.garantirProprietario("operador1"));
+
+        assertEquals("operador1", planoValido.getCriador());
     }
 }

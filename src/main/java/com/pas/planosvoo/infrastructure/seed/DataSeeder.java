@@ -13,8 +13,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 
 @Component
+@Profile("demo")
+@Order(2)
 public class DataSeeder implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);
@@ -93,61 +97,61 @@ public class DataSeeder implements CommandLineRunner {
 
         // Plano Aprovado 1 (Carga): POA -> R1 -> FLN (sobrevoo) -> R4 -> CWB (pouso vaga 1)
         LocalDateTime partida1 = DATA_REFERENCIA.atTime(1, 0, 0);
-        PlanoVoo p1 = criarPlanoUseCase.executar("PIL-001", "PR-CRG", "POA", "CWB", partida1);
-        p1 = definirPercursoUseCase.executar(p1.getId(), List.of(
+        PlanoVoo p1 = criarPlanoUseCase.executar("operador1", "PIL-001", "PR-CRG", "POA", "CWB", partida1);
+        p1 = definirPercursoUseCase.executar("operador1", p1.getId(), List.of(
                 new TrechoInput("R1", 29000, partida1, TipoPassagem.SOBREVOO, null, 0),
                 new TrechoInput("R4", 29000, partida1.plusSeconds(1742), TipoPassagem.POUSO, 1, 60)
         ));
-        aprovarPlanoUseCase.executar(p1.getId());
+        aprovarPlanoUseCase.executar("operador1", p1.getId());
 
         // Plano Aprovado 2 (Passageiros): GRU -> R3 -> POA (pouso vaga 1)
         LocalDateTime partida2 = DATA_REFERENCIA.atTime(10, 0, 0);
-        PlanoVoo p2 = criarPlanoUseCase.executar("PIL-002", "PR-PAX", "GRU", "POA", partida2);
-        p2 = definirPercursoUseCase.executar(p2.getId(), List.of(
+        PlanoVoo p2 = criarPlanoUseCase.executar("operador1", "PIL-002", "PR-PAX", "GRU", "POA", partida2);
+        p2 = definirPercursoUseCase.executar("operador1", p2.getId(), List.of(
                 new TrechoInput("R3", 30000, partida2, TipoPassagem.POUSO, 1, 90)
         ));
-        aprovarPlanoUseCase.executar(p2.getId());
+        aprovarPlanoUseCase.executar("operador1", p2.getId());
 
         // Plano Aprovado 3 (Particular): CWB -> R6 -> GRU (pouso vaga 1, 30m) -> R7 -> CWB (pouso vaga 2)
         LocalDateTime partida3 = DATA_REFERENCIA.atTime(14, 0, 0);
-        PlanoVoo p3 = criarPlanoUseCase.executar("PIL-003", "PT-ABC", "CWB", "CWB", partida3);
-        p3 = definirPercursoUseCase.executar(p3.getId(), List.of(
+        PlanoVoo p3 = criarPlanoUseCase.executar("operador1", "PIL-003", "PT-ABC", "CWB", "CWB", partida3);
+        p3 = definirPercursoUseCase.executar("operador1", p3.getId(), List.of(
                 new TrechoInput("R6", 26000, partida3, TipoPassagem.POUSO, 1, 30),
                 new TrechoInput("R7", 26000, partida3.plusSeconds(3240).plusMinutes(30), TipoPassagem.POUSO, 2, 60)
         ));
-        aprovarPlanoUseCase.executar(p3.getId());
+        aprovarPlanoUseCase.executar("operador1", p3.getId());
 
         // Plano Aprovado 4 (Passageiros): POA -> R2 -> GRU (pouso vaga 2)
         LocalDateTime partida4 = DATA_REFERENCIA.atTime(18, 0, 0);
-        PlanoVoo p4 = criarPlanoUseCase.executar("PIL-001", "PR-PAX", "POA", "GRU", partida4);
-        p4 = definirPercursoUseCase.executar(p4.getId(), List.of(
+        PlanoVoo p4 = criarPlanoUseCase.executar("operador1", "PIL-001", "PR-PAX", "POA", "GRU", partida4);
+        p4 = definirPercursoUseCase.executar("operador1", p4.getId(), List.of(
                 new TrechoInput("R2", 32000, partida4, TipoPassagem.POUSO, 2, 60)
         ));
-        aprovarPlanoUseCase.executar(p4.getId());
+        aprovarPlanoUseCase.executar("operador1", p4.getId());
 
         // 6. Plano APROVADO no passado (para demonstrar que não pode ser cancelado)
         LocalDateTime partidaPassada = LocalDateTime.of(2026, 1, 10, 9, 0, 0);
-        PlanoVoo pPassado = criarPlanoUseCase.executar("PIL-002", "PR-PAX", "POA", "GRU", partidaPassada);
-        pPassado = definirPercursoUseCase.executar(pPassado.getId(), List.of(
+        PlanoVoo pPassado = criarPlanoUseCase.executar("operador1", "PIL-002", "PR-PAX", "POA", "GRU", partidaPassada);
+        pPassado = definirPercursoUseCase.executar("operador1", pPassado.getId(), List.of(
                 new TrechoInput("R2", 31000, partidaPassada, TipoPassagem.POUSO, 5, 45)
         ));
-        aprovarPlanoUseCase.executar(pPassado.getId());
+        aprovarPlanoUseCase.executar("operador1", pPassado.getId());
 
         // 7. Plano EM_EDICAO pronto para testes na DATA_REFERENCIA
         LocalDateTime partidaEdicao = DATA_REFERENCIA.atTime(12, 0, 0);
-        PlanoVoo pEdicao = criarPlanoUseCase.executar("PIL-003", "PT-ABC", "FLN", "POA", partidaEdicao);
-        definirPercursoUseCase.executar(pEdicao.getId(), List.of(
+        PlanoVoo pEdicao = criarPlanoUseCase.executar("operador1", "PIL-003", "PT-ABC", "FLN", "POA", partidaEdicao);
+        definirPercursoUseCase.executar("operador1", pEdicao.getId(), List.of(
                 new TrechoInput("R8", 25000, partidaEdicao, TipoPassagem.POUSO, 3, 40)
         ));
 
         // 8. Plano CANCELADO
         LocalDateTime partidaCancelada = DATA_REFERENCIA.plusDays(1).atTime(15, 0, 0);
-        PlanoVoo pCancelado = criarPlanoUseCase.executar("PIL-001", "PR-PAX", "CWB", "FLN", partidaCancelada);
-        pCancelado = definirPercursoUseCase.executar(pCancelado.getId(), List.of(
+        PlanoVoo pCancelado = criarPlanoUseCase.executar("operador1", "PIL-001", "PR-PAX", "CWB", "FLN", partidaCancelada);
+        pCancelado = definirPercursoUseCase.executar("operador1", pCancelado.getId(), List.of(
                 new TrechoInput("R5", 28000, partidaCancelada, TipoPassagem.POUSO, 2, 30)
         ));
-        aprovarPlanoUseCase.executar(pCancelado.getId());
-        cancelarPlanoUseCase.executar(pCancelado.getId());
+        aprovarPlanoUseCase.executar("operador1", pCancelado.getId());
+        cancelarPlanoUseCase.executar("operador1", pCancelado.getId());
 
         log.info("Carga inicial concluída com sucesso! Aerovias ocupadas em {}: R1, R2, R3, R4, R6, R7 (6/8 = 75%).", DATA_REFERENCIA);
     }

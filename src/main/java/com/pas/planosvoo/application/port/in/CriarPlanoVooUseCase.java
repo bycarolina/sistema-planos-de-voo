@@ -5,11 +5,11 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public interface CriarPlanoVooUseCase {
-    PlanoVoo executar(String pilotoId, String aeronavePrefixo,
+    PlanoVoo executar(String username, String pilotoId, String aeronavePrefixo,
                       String origemCodigo, String destinoCodigo,
                       LocalDateTime dataHoraPartida);
 
-    PlanoVoo atualizarDadosBasicos(UUID planoId, String pilotoId, String aeronavePrefixo,
+    PlanoVoo atualizarDadosBasicos(String username, UUID planoId, String pilotoId, String aeronavePrefixo,
                                    String origemCodigo, String destinoCodigo,
                                    LocalDateTime dataHoraPartida);
 }

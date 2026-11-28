@@ -4,5 +4,5 @@ import com.pas.planosvoo.domain.model.PlanoVoo;
 import java.util.UUID;
 
 public interface AbandonarPlanoVooUseCase {
-    PlanoVoo executar(UUID planoId);
+    PlanoVoo executar(String username, UUID planoId);
 }

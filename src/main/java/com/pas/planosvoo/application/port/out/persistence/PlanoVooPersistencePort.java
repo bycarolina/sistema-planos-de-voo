@@ -11,4 +11,7 @@ public interface PlanoVooPersistencePort {
     Optional<PlanoVoo> buscarPorId(UUID id);
     List<PlanoVoo> listarTodos();
     List<PlanoVoo> listarPorSituacao(SituacaoPlano situacao);
+
+    List<PlanoVoo> listarPorCriador(String criador);
+    List<PlanoVoo> listarPorCriadorESituacao(String criador, SituacaoPlano situacao);
 }

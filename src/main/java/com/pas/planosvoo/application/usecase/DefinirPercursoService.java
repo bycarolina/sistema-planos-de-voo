@@ -29,9 +29,10 @@ public class DefinirPercursoService implements DefinirPercursoUseCase {
 
     @Override
     @Transactional
-    public PlanoVoo executar(UUID planoId, List<TrechoInput> trechosInput) {
+    public PlanoVoo executar(String username, UUID planoId, List<TrechoInput> trechosInput) {
         PlanoVoo plano = planoVooPort.buscarPorId(planoId)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + planoId));
+        plano.garantirProprietario(username);
         plano.garantirEditavel();
 
         double velocidadeCruzeiro = plano.getAeronave().getVelocidadeCruzeiroKmh();

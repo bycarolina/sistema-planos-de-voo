@@ -4,6 +4,9 @@ import com.pas.planosvoo.domain.service.AlocadorRecursosService;
 import com.pas.planosvoo.domain.service.CalculadorSlotsService;
 import com.pas.planosvoo.domain.service.ValidadorPlanoVooService;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.Components;
+import io.swagger.v3.oas.models.security.SecurityScheme;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.info.Info;
 import java.time.Clock;
 import org.springframework.context.annotation.Bean;
@@ -35,6 +38,13 @@ public class DomainBeansConfig {
     @Bean
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
+                .components(new Components()
+                        .addSecuritySchemes("basicAuth",
+                                new SecurityScheme()
+                                        .type(SecurityScheme.Type.HTTP)
+                                        .scheme("basic")))
+                .addSecurityItem(new SecurityRequirement()
+                        .addList("basicAuth"))
                 .info(new Info()
                         .title("API REST — Sistema de Gestão de Planos de Voo")
                         .version("1.0.0")

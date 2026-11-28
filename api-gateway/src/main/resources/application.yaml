@@ -24,7 +24,7 @@ spring:
         - id: planos-voo-backend
           uri: lb://planos-voo-backend
           predicates:
-            - Path=/api/aeronaves/**,/api/aeroportos/**,/api/aerovias/**,/api/disponibilidade/**,/api/pilotos/**,/api/planos-voo/**
+            - Path=/api/aeronaves/**,/api/aeroportos/**,/api/aerovias/**,/api/disponibilidade/**,/api/pilotos/**,/api/planos-voo/**,/api/usuarios-sistema/**
 
 eureka:
   client:

@@ -8,6 +8,7 @@ import java.util.UUID;
 
 public record PlanoVooResponse(
         UUID id,
+        String criador,
         SituacaoPlano situacao,
         String pilotoId,
         String pilotoNome,
@@ -21,6 +22,7 @@ public record PlanoVooResponse(
     public static PlanoVooResponse from(PlanoVoo p) {
         return new PlanoVooResponse(
                 p.getId(),
+                p.getCriador(),
                 p.getSituacao(),
                 p.getPiloto().getIdentificador(),
                 p.getPiloto().getNome(),

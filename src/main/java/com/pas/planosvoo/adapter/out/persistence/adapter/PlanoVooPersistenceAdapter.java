@@ -40,4 +40,18 @@ public class PlanoVooPersistenceAdapter implements PlanoVooPersistencePort {
     public List<PlanoVoo> listarPorSituacao(SituacaoPlano situacao) {
         return jpaRepository.findBySituacao(situacao).stream().map(mapper::toDomain).toList();
     }
+
+    @Override
+    public List<PlanoVoo> listarPorCriador(String criador) {
+        return jpaRepository.findByCriador(criador)
+                .stream().map(mapper::toDomain).toList();
+    }
+
+    @Override
+    public List<PlanoVoo> listarPorCriadorESituacao(
+            String criador, SituacaoPlano situacao) {
+        return jpaRepository.findByCriadorAndSituacao(criador, situacao)
+                .stream().map(mapper::toDomain).toList();
+    }
+
 }

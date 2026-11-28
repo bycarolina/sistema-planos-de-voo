@@ -48,4 +48,15 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(new ErroApiResponse(LocalDateTime.now(), 400, "Requisição ou parâmetro inválido", List.of(ex.getMessage())));
     }
+
+    @ExceptionHandler(com.pas.planosvoo.domain.exception.AcessoNegadoException.class)
+    public ResponseEntity<ErroApiResponse> handleAcessoNegado(
+            com.pas.planosvoo.domain.exception.AcessoNegadoException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(new ErroApiResponse(
+                        LocalDateTime.now(),
+                        403,
+                        "Acesso negado",
+                        List.of(ex.getMessage())));
+    }
 }
