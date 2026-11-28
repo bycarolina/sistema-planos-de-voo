@@ -1,7 +1,7 @@
-package com.pas.planosvoo.adapter.in.web.controller;
+package com.pas.planosvoo.adapter.in.rest.controller;
 
-import com.pas.planosvoo.adapter.in.web.dto.AeronaveRequest;
-import com.pas.planosvoo.adapter.in.web.dto.AeronaveResponse;
+import com.pas.planosvoo.adapter.in.rest.dto.AeronaveRequest;
+import com.pas.planosvoo.adapter.in.rest.dto.AeronaveResponse;
 import com.pas.planosvoo.application.dto.CadastrarAeronaveCommand;
 import com.pas.planosvoo.application.port.in.GerenciarAeronaveUseCase;
 import io.swagger.v3.oas.annotations.Operation;

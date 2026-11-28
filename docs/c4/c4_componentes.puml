@@ -5,7 +5,7 @@ Container_Ext(cliente, "Cliente HTTP", "Swagger UI / Postman")
 ContainerDb(db, "PostgreSQL", "Banco Relacional")
 
 Container_Boundary(api, "Backend API REST (Spring Boot)") {
-  Component(webAdapter, "Web Adapter (adapter.in.web)", "Spring Web MVC Controllers", "Controllers finos sem lógica de negócio: validam DTOs HTTP e invocam Portas de Entrada.")
+  Component(webAdapter, "REST Adapter (adapter.in.rest)", "Spring Web MVC Controllers", "Controllers finos sem lógica de negócio: validam DTOs HTTP e invocam Portas de Entrada.")
   Component(inputPorts, "Input Ports (application.port.in)", "Interfaces Java", "Contratos explícitos dos casos de uso da aplicação.")
   Component(usecases, "Application Use Cases (application.usecase)", "Spring @Service / @Transactional", "Orquestram fluxos, transações atômicas e acessam apenas as Portas de Saída.")
   Component(outputPorts, "Persistence Output Ports (application.port.out.persistence)", "Interfaces Java", "Interfaces segregadas de persistência (DIP/ISP).")

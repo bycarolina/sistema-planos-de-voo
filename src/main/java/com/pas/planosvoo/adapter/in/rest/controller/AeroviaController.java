@@ -1,7 +1,7 @@
-package com.pas.planosvoo.adapter.in.web.controller;
+package com.pas.planosvoo.adapter.in.rest.controller;
 
-import com.pas.planosvoo.adapter.in.web.dto.AeroviaRequest;
-import com.pas.planosvoo.adapter.in.web.dto.AeroviaResponse;
+import com.pas.planosvoo.adapter.in.rest.dto.AeroviaRequest;
+import com.pas.planosvoo.adapter.in.rest.dto.AeroviaResponse;
 import com.pas.planosvoo.application.port.in.GerenciarAeroviaUseCase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

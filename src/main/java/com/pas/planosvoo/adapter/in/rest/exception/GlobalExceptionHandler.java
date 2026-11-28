@@ -1,4 +1,4 @@
-package com.pas.planosvoo.adapter.in.web.exception;
+package com.pas.planosvoo.adapter.in.rest.exception;
 
 import com.pas.planosvoo.domain.exception.DominioException;
 import com.pas.planosvoo.domain.exception.RecursoNaoEncontradoException;

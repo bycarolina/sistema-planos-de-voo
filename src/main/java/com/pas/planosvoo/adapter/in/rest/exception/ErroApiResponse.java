@@ -1,4 +1,4 @@
-package com.pas.planosvoo.adapter.in.web.exception;
+package com.pas.planosvoo.adapter.in.rest.exception;
 
 import java.time.LocalDateTime;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.pas.planosvoo.adapter.in.web.dto;
+package com.pas.planosvoo.adapter.in.rest.dto;
 
 import com.pas.planosvoo.domain.entities.Aeronave;
 import com.pas.planosvoo.domain.entities.AeronaveComercialCarga;

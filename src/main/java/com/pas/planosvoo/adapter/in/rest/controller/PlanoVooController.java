@@ -1,6 +1,6 @@
-package com.pas.planosvoo.adapter.in.web.controller;
+package com.pas.planosvoo.adapter.in.rest.controller;
 
-import com.pas.planosvoo.adapter.in.web.dto.*;
+import com.pas.planosvoo.adapter.in.rest.dto.*;
 import com.pas.planosvoo.application.dto.TrechoInput;
 import com.pas.planosvoo.application.port.in.*;
 import com.pas.planosvoo.domain.enums.SituacaoPlano;

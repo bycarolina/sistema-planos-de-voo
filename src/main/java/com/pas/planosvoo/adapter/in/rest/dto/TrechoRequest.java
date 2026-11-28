@@ -1,4 +1,4 @@
-package com.pas.planosvoo.adapter.in.web.dto;
+package com.pas.planosvoo.adapter.in.rest.dto;
 
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import io.swagger.v3.oas.annotations.media.Schema;

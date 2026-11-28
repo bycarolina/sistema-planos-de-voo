@@ -2,7 +2,7 @@
 
 ## ADR-01: Arquitetura Hexagonal (Ports & Adapters) com DDD e Inversão de Dependência (DIP)
 - **Decisão Adotada:** Estruturar o backend separando explicitamente:
-  - `adapter.in.web` (controllers finos, DTOs e tratamento global de exceções);
+  - `adapter.in.rest` (controllers finos, DTOs e tratamento global de exceções);
   - `application.port.in` (interfaces dos casos de uso);
   - `application.usecase` (implementações transacionais dos casos de uso);
   - `application.port.out.persistence` (portas de saída de persistência);

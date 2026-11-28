@@ -1,4 +1,4 @@
-package com.pas.planosvoo.adapter.in.web.controller;
+package com.pas.planosvoo.adapter.in.rest.controller;
 
 import com.pas.planosvoo.application.dto.DisponibilidadeAeroportoOutput;
 import com.pas.planosvoo.application.dto.DisponibilidadeAeroviaOutput;

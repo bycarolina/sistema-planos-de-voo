@@ -1,4 +1,4 @@
-package com.pas.planosvoo.adapter.in.web.dto;
+package com.pas.planosvoo.adapter.in.rest.dto;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
