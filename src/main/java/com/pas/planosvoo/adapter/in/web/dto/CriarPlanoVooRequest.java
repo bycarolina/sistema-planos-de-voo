@@ -1,0 +1,23 @@
+package com.pas.planosvoo.adapter.in.web.dto;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import java.time.LocalDateTime;
+
+public record CriarPlanoVooRequest(
+        @Schema(example = "PIL-001", description = "Identificador do piloto")
+        @NotBlank(message = "O identificador do piloto é obrigatório.") String pilotoId,
+
+        @Schema(example = "PT-ABC", description = "Prefixo da aeronave")
+        @NotBlank(message = "O prefixo da aeronave é obrigatório.") String aeronavePrefixo,
+
+        @Schema(example = "FLN", description = "Código do aeroporto de origem")
+        @NotBlank(message = "O código do aeroporto de origem é obrigatório.") String origemCodigo,
+
+        @Schema(example = "POA", description = "Código do aeroporto de destino")
+        @NotBlank(message = "O código do aeroporto de destino é obrigatório.") String destinoCodigo,
+
+        @Schema(type = "string", example = "2026-12-15T15:00:00", description = "Data e hora previstas para partida (ISO-8601)")
+        @NotNull(message = "A data e hora de partida são obrigatórias.") LocalDateTime dataHoraPartida
+) {}
