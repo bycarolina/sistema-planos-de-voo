@@ -1,0 +1,10 @@
+@startuml C4_Contexto
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(operador, "Piloto / Despachante", "Cria, edita, valida, aprova, consulta, abandona e cancela planos de voo.")
+Person(admin, "Administrador Aéreo", "Cadastra novos aeroportos, aerovias, pilotos e aeronaves.")
+System(sistema, "Sistema de Gestão de Planos de Voo", "Gerencia malha aérea, valida regras operacionais e controla reservas de altitudes e vagas.")
+
+Rel(operador, sistema, "Gerencia planos e consulta disponibilidade", "HTTP / REST JSON")
+Rel(admin, sistema, "Cadastra recursos da malha e frota", "HTTP / REST JSON")
+@enduml

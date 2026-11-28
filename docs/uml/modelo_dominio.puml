@@ -1,0 +1,158 @@
+@startuml ModeloDominio_PlanosDeVoo
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "domain.enums" {
+  enum SituacaoPlano {
+    EM_EDICAO
+    APROVADO
+    CANCELADO
+    ABANDONADO
+  }
+
+  enum TipoPassagem {
+    SOBREVOO
+    POUSO
+  }
+}
+
+package "domain.entities" {
+  class Aeroporto <<Entity>> {
+    - codigo : String
+    - nome : String
+    - totalVagas : int
+    + possuiVagaValida(numeroVaga : int) : boolean
+  }
+
+  class Aerovia <<Entity>> {
+    - identificador : String
+    - distanciaKm : double
+    + calcularDuracao(velocidadeCruzeiroKmh : double) : Duration
+    + calcularHorarioChegada(entrada : LocalDateTime, velocidadeCruzeiroKmh : double) : LocalDateTime
+  }
+
+  class Piloto <<Entity>> {
+    - identificador : String
+    - nome : String
+  }
+
+  abstract class Aeronave <<Entity>> {
+    - prefixo : String
+    - velocidadeCruzeiroKmh : double
+    - autonomiaNominalKm : double
+    + autonomiaSeguraKm() : double
+    + {abstract} getRegraOperacao() : RegraOperacaoAeronave
+  }
+
+  class AeronaveParticular {
+    - empresaManutencao : String
+  }
+
+  class AeronaveComercialPassageiros {
+    - companhiaAerea : String
+    - capacidadePassageiros : int
+  }
+
+  class AeronaveComercialCarga {
+    - companhiaAerea : String
+    - capacidadeCargaToneladas : double
+  }
+
+  class PlanoVoo <<Aggregate Root>> {
+    - id : UUID
+    - dataHoraPartida : LocalDateTime
+    - situacao : SituacaoPlano
+    + atualizarDadosBasicos(...) : void
+    + definirPercurso(trechos : List<Trecho>) : void
+    + aprovar() : void
+    + abandonar() : void
+    + cancelar(instanteAtual : LocalDateTime) : void
+    + garantirEditavel() : void
+  }
+
+  class ReservaAerovia <<Entity>> {
+    - id : UUID
+    - planoVooId : UUID
+    - aeroviaId : String
+    - altitudePes : int
+    - slot : SlotHorario
+  }
+
+  class ReservaVaga <<Entity>> {
+    - id : UUID
+    - planoVooId : UUID
+    - aeroportoCodigo : String
+    - numeroVaga : int
+    - slot : SlotHorario
+  }
+}
+
+package "domain.vo" {
+  class Trecho <<Value Object>> {
+    - ordem : int
+    - altitudePes : int
+    - horarioEntrada : LocalDateTime
+    - horarioChegada : LocalDateTime
+    - tipoPassagem : TipoPassagem
+    - vagaPretendida : Integer
+    - tempoPermanenciaMinutos : int
+    + horarioSaidaAeroportoDestino() : LocalDateTime
+  }
+
+  class SlotHorario <<Value Object>> {
+    - data : LocalDate
+    - horaInicio : int
+  }
+}
+
+package "domain.policy" {
+  interface RegraOperacaoAeronave <<Strategy>> {
+    + validar(trecho : Trecho) : List<String>
+  }
+}
+
+package "domain.service" {
+  interface VerificadorDisponibilidadeRecursos {
+    + aeroviaOcupada(aeroviaId : String, altitudePes : int, slot : SlotHorario) : boolean
+    + vagaOcupada(aeroportoCodigo : String, numeroVaga : int, slot : SlotHorario) : boolean
+  }
+
+  class CalculadorSlotsService {
+    + calcularSlots(inicio : LocalDateTime, fim : LocalDateTime) : List<SlotHorario>
+  }
+
+  class ValidadorPlanoVooService {
+    + validar(plano : PlanoVoo, verificador : VerificadorDisponibilidadeRecursos) : ResultadoValidacao
+  }
+
+  class AlocadorRecursosService {
+    + gerarReservas(plano : PlanoVoo) : ReservasGeradas
+  }
+}
+
+Aeronave <|-- AeronaveParticular
+Aeronave <|-- AeronaveComercialPassageiros
+Aeronave <|-- AeronaveComercialCarga
+Aeronave --> RegraOperacaoAeronave
+
+Aerovia --> "1" Aeroporto : origem
+Aerovia --> "1" Aeroporto : destino
+
+PlanoVoo --> "1" Piloto
+PlanoVoo --> "1" Aeronave
+PlanoVoo --> "1" Aeroporto : origem
+PlanoVoo --> "1" Aeroporto : destino
+PlanoVoo *-- "1..*" Trecho
+PlanoVoo --> SituacaoPlano
+
+Trecho --> "1" Aerovia
+Trecho --> TipoPassagem
+ReservaAerovia --> SlotHorario
+ReservaVaga --> SlotHorario
+
+ValidadorPlanoVooService ..> PlanoVoo
+ValidadorPlanoVooService ..> CalculadorSlotsService
+ValidadorPlanoVooService ..> VerificadorDisponibilidadeRecursos
+AlocadorRecursosService ..> PlanoVoo
+AlocadorRecursosService ..> CalculadorSlotsService
+@enduml

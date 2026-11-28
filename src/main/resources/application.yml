@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: planos-voo-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/planos_voo}
+    username: ${SPRING_DATASOURCE_USERNAME:pas_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:pas_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    tryItOutEnabled: true
