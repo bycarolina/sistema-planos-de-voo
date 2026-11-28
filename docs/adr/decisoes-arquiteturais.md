@@ -35,3 +35,20 @@
 - **Decisão Adotada:** Introduzir PublicarPlanoAprovadoPort e um adaptador local provisório.
 - **Alternativas Consideradas:** Inserir a integração RabbitMQ diretamente no caso de uso.
 - **Justificativa:** Isola a tecnologia de mensageria das regras de aprovação e permite evoluir para publicação recuperável na Etapa 4, mantendo a aprovação e as reservas na mesma unidade transacional local.
+
+## ADR-07: Registro e Descoberta de Serviços com Eureka
+- **Decisão Adotada:** Introduzir um Naming Server independente, utilizando Spring Cloud Netflix Eureka. O backend e o API Gateway registram suas instâncias no servidor de registro.
+- **Alternativas Consideradas:** Configuração estática de endereços e portas dos serviços.
+- **Justificativa:** Permite descoberta dinâmica de instâncias e encaminhamento por nome lógico, seguindo o exemplo de microsserviços apresentado na disciplina.
+
+## ADR-08: API Gateway com Rotas Explícitas
+- **Decisão Adotada:** Utilizar Spring Cloud Gateway como ponto de entrada das operações de negócio, com rotas explícitas e encaminhamento por lb://planos-voo-backend.
+- **Alternativas Consideradas:** Acesso direto ao backend ou publicação automática de todos os serviços registrados no Eureka.
+- **Justificativa:** Centraliza o acesso externo, preserva os contratos REST existentes e permite evoluir a distribuição das operações entre microsserviços sem modificar os caminhos utilizados pelos clientes.
+- **Consequências:** O Gateway depende da descoberta de instâncias disponíveis. A indisponibilidade do backend pode produzir erros durante a atualização do registro, retornando HTTP 503 quando não há instâncias disponíveis.
+
+## ADR-09: Compatibilidade de Versões e Exposição Administrativa
+- **Decisão Adotada:** Manter Java 17 como versão-alvo, Spring Boot 3.3.5 e Spring Cloud 2023.0.3, preservando o ambiente existente. Manter os endpoints administrativos do Gateway não expostos.
+- **Alternativas Consideradas:** Atualizar o ambiente para as versões utilizadas no exemplo da disciplina ou implementar mecanismos adicionais de proteção dos endpoints administrativos.
+- **Justificativa:** Preserva a compatibilidade do projeto e evita atualizações desnecessárias. A inspeção administrativa das rotas não constitui requisito obrigatório da Etapa 2.
+- **Consequências:** Os testes do exemplo da disciplina foram adaptados às versões utilizadas no projeto. A inspeção administrativa de rotas em modo somente leitura não foi reproduzida.

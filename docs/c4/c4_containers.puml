@@ -1,13 +1,18 @@
-@startuml C4_Containers
+﻿@startuml C4_Containers
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-Person(cliente, "Cliente HTTP / Swagger UI", "Ferramenta de testes REST (Swagger UI, Insomnia, Postman, curl).")
+Person(cliente, "Cliente HTTP", "Ferramenta de acesso e testes REST, como curl ou Postman.")
 
 System_Boundary(sb, "Sistema de Gestão de Planos de Voo") {
-  Container(api, "Backend API REST", "Java 17+, Spring Boot 3", "Arquitetura Hexagonal (Ports & Adapters) + DDD: expõe API REST, executa casos de uso e aplica regras de domínio.")
-  ContainerDb(db, "Banco de Dados Relacional", "PostgreSQL 16", "Persiste aeroportos, aerovias, aeronaves, pilotos, planos de voo e reservas com constraints de unicidade.")
+  Container(gateway, "API Gateway", "Spring Cloud Gateway - 8765", "Ponto de entrada das operações de negócio, com rotas explícitas e descoberta de instâncias.")
+  Container(naming, "Naming Server", "Netflix Eureka - 8761", "Mantém o registro das instâncias dos serviços.")
+  Container(api, "Backend API REST", "Java 17+, Spring Boot 3 - 8080", "Arquitetura Hexagonal + DDD: expõe API REST, executa casos de uso e aplica regras de domínio.")
+  ContainerDb(db, "Banco de Dados Relacional", "PostgreSQL 16 - 5432", "Persiste aeroportos, aerovias, aeronaves, pilotos, planos de voo e reservas.")
 }
 
-Rel(cliente, api, "Envia requisições", "HTTP / JSON")
+Rel(cliente, gateway, "Envia requisições de negócio", "HTTP / JSON")
+Rel(gateway, api, "Encaminha requisições por nome lógico", "HTTP / JSON")
+Rel(gateway, naming, "Registra instância e consulta serviços", "Eureka")
+Rel(api, naming, "Registra instância e envia heartbeats", "Eureka")
 Rel(api, db, "Lê e grava entidades e reservas", "JDBC / SQL")
 @enduml

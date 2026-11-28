@@ -1,0 +1,41 @@
+server:
+  port: 8765
+
+spring:
+  application:
+    name: api-gateway
+  webflux:
+    problemdetails:
+      enabled: true
+  cloud:
+    loadbalancer:
+      cache:
+        enabled: false
+      retry:
+        enabled: false
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      httpclient:
+        connect-timeout: 1000
+        response-timeout: 5s
+      routes:
+        - id: planos-voo-backend
+          uri: lb://planos-voo-backend
+          predicates:
+            - Path=/api/aeronaves/**,/api/aeroportos/**,/api/aerovias/**,/api/disponibilidade/**,/api/pilotos/**,/api/planos-voo/**
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    hostname: ${SERVICE_HOSTNAME:localhost}
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

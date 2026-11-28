@@ -1,7 +1,7 @@
 @startuml C4_Components
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
-Container_Ext(cliente, "Cliente HTTP", "Swagger UI / Postman")
+Container_Ext(gateway, "API Gateway", "Spring Cloud Gateway")
 ContainerDb(db, "PostgreSQL", "Banco Relacional")
 
 Container_Boundary(api, "Backend API REST (Spring Boot)") {
@@ -16,7 +16,7 @@ Container_Boundary(api, "Backend API REST (Spring Boot)") {
   Component(persistenceAdapter, "Persistence Adapter (adapter.out.persistence)", "Spring Data JPA", "Implementa as Portas de Saída em application.port.out.persistence e mapeia JPA Entities.")
 }
 
-Rel(cliente, webAdapter, "Chama endpoints", "REST/JSON")
+Rel(gateway, webAdapter, "Encaminha requisições aos endpoints", "REST/JSON")
 Rel(webAdapter, inputPorts, "Invoca casos de uso")
 Rel(usecases, inputPorts, "Implementa")
 Rel(usecases, domainCore, "Aciona entidades e serviços de domínio")
