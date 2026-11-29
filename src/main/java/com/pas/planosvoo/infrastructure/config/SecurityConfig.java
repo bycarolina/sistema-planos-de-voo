@@ -61,6 +61,10 @@ public class SecurityConfig {
                                 "/api/aeronaves")
                         .hasRole("ADMIN")
 
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/usuarios-sistema/me")
+                        .hasAnyRole("ADMIN", "OPERADOR")
+
                         .requestMatchers("/api/planos-voo/**")
                         .hasAnyRole("ADMIN", "OPERADOR")
 

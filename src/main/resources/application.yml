@@ -1,6 +1,12 @@
 spring:
   application:
     name: planos-voo-backend
+  cloud:
+    loadbalancer:
+      cache:
+        enabled: false
+      retry:
+        enabled: false
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/planos_voo}
     username: ${SPRING_DATASOURCE_USERNAME:pas_user}

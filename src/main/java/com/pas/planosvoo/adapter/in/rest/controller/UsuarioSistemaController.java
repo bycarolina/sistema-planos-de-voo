@@ -36,4 +36,22 @@ public class UsuarioSistemaController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(UsuarioSistemaResponse.from(criado));
     }
+
+    @GetMapping("/me")
+    @Operation(summary = "Consultar usuario autenticado")
+    public java.util.Map<String, String> consultarUsuarioAutenticado(
+            org.springframework.security.core.Authentication authentication) {
+
+        String perfil = authentication.getAuthorities().stream()
+                .map(authority -> authority.getAuthority())
+                .filter(authority -> authority.startsWith("ROLE_"))
+                .map(authority -> authority.substring(5))
+                .findFirst()
+                .orElseThrow();
+
+        return java.util.Map.of(
+                "username", authentication.getName(),
+                "perfil", perfil
+        );
+    }
 }
