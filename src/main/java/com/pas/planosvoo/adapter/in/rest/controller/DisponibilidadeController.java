@@ -22,7 +22,7 @@ public class DisponibilidadeController {
     }
 
     @GetMapping("/aerovias/{aeroviaId}")
-    @Operation(summary = "Consultar altitudes disponíveis em uma aerovia para o intervalo informado")
+    @Operation(summary = "Consultar altitudes disponiveis em uma aerovia para o intervalo informado")
     public DisponibilidadeAeroviaOutput consultarAerovia(
             @Parameter(example = "R3")
             @PathVariable String aeroviaId,
@@ -34,7 +34,7 @@ public class DisponibilidadeController {
     }
 
     @GetMapping("/aeroportos/{codigo}")
-    @Operation(summary = "Consultar vagas de estacionamento disponíveis em um aeroporto para o intervalo informado")
+    @Operation(summary = "Consultar vagas de estacionamento disponiveis em um aeroporto para o intervalo informado")
     public DisponibilidadeAeroportoOutput consultarAeroporto(
             @Parameter(example = "POA")
             @PathVariable String codigo,

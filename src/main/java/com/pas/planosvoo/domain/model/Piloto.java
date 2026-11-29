@@ -9,10 +9,10 @@ public class Piloto {
 
     public Piloto(String identificador, String nome) {
         if (identificador == null || identificador.isBlank()) {
-            throw new DominioException("O identificador do piloto é obrigatório.");
+            throw new DominioException("O identificador do piloto e obrigatorio.");
         }
         if (nome == null || nome.isBlank()) {
-            throw new DominioException("O nome do piloto é obrigatório.");
+            throw new DominioException("O nome do piloto e obrigatorio.");
         }
         this.identificador = identificador.trim();
         this.nome = nome.trim();

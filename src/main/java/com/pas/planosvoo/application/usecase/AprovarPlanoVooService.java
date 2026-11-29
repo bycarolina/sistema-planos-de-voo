@@ -45,7 +45,7 @@ public class AprovarPlanoVooService implements AprovarPlanoVooUseCase {
     @Transactional(rollbackFor = Exception.class)
     public PlanoVoo executar(String username, UUID planoId) {
         PlanoVoo plano = planoVooPort.buscarPorId(planoId)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + planoId));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo nao encontrado: " + planoId));
         plano.garantirProprietario(username);
 
         plano.garantirEditavel();
@@ -64,7 +64,7 @@ public class AprovarPlanoVooService implements AprovarPlanoVooUseCase {
 
         ResultadoValidacao resultado = validadorDominio.validar(plano, verificador);
         if (!resultado.valido()) {
-            throw new DominioException("Plano de voo inválido para aprovação: " + String.join(" | ", resultado.erros()));
+            throw new DominioException("Plano de voo invalido para aprovacao: " + String.join(" | ", resultado.erros()));
         }
 
         AlocadorRecursosService.ReservasGeradas reservas = alocadorService.gerarReservas(plano);

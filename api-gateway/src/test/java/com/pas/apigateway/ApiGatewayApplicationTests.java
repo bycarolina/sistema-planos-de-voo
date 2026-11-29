@@ -32,6 +32,7 @@ class ApiGatewayApplicationTests {
     private static final AtomicInteger upstreamCalls = new AtomicInteger();
     private static final HttpServer first = startUpstream();
     private static final HttpServer second = startUpstream();
+    private static final HttpServer cadastro = startUpstream();
     @LocalServerPort int port;
     @Autowired SimpleReactiveDiscoveryProperties discovery;
     private final HttpClient http = HttpClient.newHttpClient();
@@ -72,8 +73,14 @@ class ApiGatewayApplicationTests {
         }
     }
 
+    @DynamicPropertySource
+    static void cadastroInstance(DynamicPropertyRegistry registry) {
+        registry.add("spring.cloud.discovery.client.simple.instances.cadastro-service[0].uri",
+                () -> "http://127.0.0.1:" + cadastro.getAddress().getPort());
+    }
+
     @AfterAll
-    static void stopUpstreams() { first.stop(0); second.stop(0); executor.shutdownNow(); }
+    static void stopUpstreams() { first.stop(0); second.stop(0); cadastro.stop(0); executor.shutdownNow(); }
 
     private HttpResponse<String> get(String path) throws Exception {
         return http.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).GET().build(),
@@ -96,7 +103,7 @@ class ApiGatewayApplicationTests {
     void balancesRequestsAcrossKnownInstances() throws Exception {
         var seen = new HashSet<String>();
         for (int i = 0; i < 6; i++) {
-            var response = get("/api/aeroportos");
+            var response = get("/api/planos-voo");
             assertThat(response.statusCode()).isEqualTo(200);
             for (HttpServer server : new HttpServer[]{first, second}) {
                 String id = String.valueOf(server.getAddress().getPort());
@@ -128,7 +135,10 @@ class ApiGatewayApplicationTests {
                 new DefaultServiceInstance("backend-1", "planos-voo-backend",
                         "127.0.0.1", first.getAddress().getPort(), false),
                 new DefaultServiceInstance("backend-2", "planos-voo-backend",
-                        "127.0.0.1", second.getAddress().getPort(), false)));
+                        "127.0.0.1", second.getAddress().getPort(), false)),
+                "cadastro-service", List.of(
+                new DefaultServiceInstance("cadastro-1", "cadastro-service",
+                        "127.0.0.1", cadastro.getAddress().getPort(), false)));
         discovery.setInstances(Map.of());
         try { assertThat(get("/api/planos-voo").statusCode()).isEqualTo(503); }
         finally { discovery.setInstances(original); }
@@ -144,5 +154,24 @@ class ApiGatewayApplicationTests {
     void administrativeRoutesAreNotExposedByDefault() throws Exception {
         assertThat(get("/actuator/health").statusCode()).isEqualTo(200);
         assertThat(get("/actuator/gateway/routes").statusCode()).isEqualTo(404);
+    }
+
+    @Test
+    void routesCadastroAndGestaoToDifferentServices() throws Exception {
+        for (String path : List.of(
+                "/api/aeroportos",
+                "/api/aeroportos/POA/vagas",
+                "/api/aerovias",
+                "/api/aerovias/R1")) {
+            var response = get(path);
+            assertThat(response.statusCode()).isEqualTo(200);
+            assertThat(response.body()).contains(
+                    "\"environment\":\"" + cadastro.getAddress().getPort() + "\"");
+        }
+
+        var response = get("/api/planos-voo");
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).doesNotContain(
+                "\"environment\":\"" + cadastro.getAddress().getPort() + "\"");
     }
 }

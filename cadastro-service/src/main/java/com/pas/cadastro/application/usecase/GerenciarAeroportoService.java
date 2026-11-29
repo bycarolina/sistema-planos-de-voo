@@ -23,7 +23,7 @@ public class GerenciarAeroportoService implements GerenciarAeroportoUseCase {
     public Aeroporto cadastrar(String codigo, String nome, int totalVagas) {
         String codigoNormalizado = codigo.trim().toUpperCase();
         if (aeroportoPort.existePorCodigo(codigoNormalizado)) {
-            throw new DominioException("Já existe um aeroporto cadastrado com o código: " + codigoNormalizado);
+            throw new DominioException("Ja existe um aeroporto cadastrado com o codigo: " + codigoNormalizado);
         }
         Aeroporto aeroporto = new Aeroporto(codigoNormalizado, nome, totalVagas);
         return aeroportoPort.salvar(aeroporto);
@@ -39,7 +39,7 @@ public class GerenciarAeroportoService implements GerenciarAeroportoUseCase {
     @Transactional(readOnly = true)
     public Aeroporto buscarPorCodigo(String codigo) {
         return aeroportoPort.buscarPorCodigo(codigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto não encontrado: " + codigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto nao encontrado: " + codigo));
     }
 
     @Override

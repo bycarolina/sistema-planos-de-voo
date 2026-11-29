@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/aeroportos")
-@Tag(name = "1. Aeroportos", description = "Consulta e cadastro de aeroportos da malha aérea")
+@Tag(name = "1. Aeroportos", description = "Consulta e cadastro de aeroportos da malha aerea")
 public class AeroportoController {
 
     private final GerenciarAeroportoUseCase useCase;
@@ -29,7 +29,7 @@ public class AeroportoController {
     }
 
     @GetMapping("/{codigo}")
-    @Operation(summary = "Consultar aeroporto por código")
+    @Operation(summary = "Consultar aeroporto por codigo")
     public AeroportoResponse buscarPorCodigo(@PathVariable String codigo) {
         return AeroportoResponse.from(useCase.buscarPorCodigo(codigo));
     }

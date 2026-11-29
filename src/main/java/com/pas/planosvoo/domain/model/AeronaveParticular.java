@@ -10,7 +10,7 @@ public class AeronaveParticular extends Aeronave {
     public AeronaveParticular(String prefixo, double velocidadeCruzeiroKmh, double autonomiaNominalKm, String empresaManutencao) {
         super(prefixo, velocidadeCruzeiroKmh, autonomiaNominalKm);
         if (empresaManutencao == null || empresaManutencao.isBlank()) {
-            throw new DominioException("A empresa de manutenção é obrigatória para aeronaves particulares.");
+            throw new DominioException("A empresa de manutencao e obrigatoria para aeronaves particulares.");
         }
         this.empresaManutencao = empresaManutencao.trim();
     }

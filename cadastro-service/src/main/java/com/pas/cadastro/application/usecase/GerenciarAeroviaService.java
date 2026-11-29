@@ -28,12 +28,12 @@ public class GerenciarAeroviaService implements GerenciarAeroviaUseCase {
     public Aerovia cadastrar(String identificador, String origemCodigo, String destinoCodigo, double distanciaKm) {
         String idNormalizado = identificador.trim().toUpperCase();
         if (aeroviaPort.existePorIdentificador(idNormalizado)) {
-            throw new DominioException("Aerovia já existe e não pode ser alterada ou substituída: " + idNormalizado);
+            throw new DominioException("Aerovia ja existe e nao pode ser alterada ou substituida: " + idNormalizado);
         }
         Aeroporto origem = aeroportoPort.buscarPorCodigo(origemCodigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de origem não encontrado: " + origemCodigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de origem nao encontrado: " + origemCodigo));
         Aeroporto destino = aeroportoPort.buscarPorCodigo(destinoCodigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de destino não encontrado: " + destinoCodigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de destino nao encontrado: " + destinoCodigo));
 
         Aerovia aerovia = new Aerovia(idNormalizado, origem, destino, distanciaKm);
         return aeroviaPort.salvar(aerovia);
@@ -49,7 +49,7 @@ public class GerenciarAeroviaService implements GerenciarAeroviaUseCase {
     @Transactional(readOnly = true)
     public Aerovia buscarPorIdentificador(String identificador) {
         return aeroviaPort.buscarPorIdentificador(identificador.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aerovia não encontrada: " + identificador));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aerovia nao encontrada: " + identificador));
     }
 
     @Override

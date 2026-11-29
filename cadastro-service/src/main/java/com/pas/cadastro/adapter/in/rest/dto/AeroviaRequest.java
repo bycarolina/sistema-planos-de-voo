@@ -5,15 +5,15 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
 public record AeroviaRequest(
-        @Schema(example = "R9", description = "Identificador único e imutável da aerovia")
-        @NotBlank(message = "O identificador da aerovia é obrigatório.") String identificador,
+        @Schema(example = "R9", description = "Identificador unico e imutavel da aerovia")
+        @NotBlank(message = "O identificador da aerovia e obrigatorio.") String identificador,
 
-        @Schema(example = "GRU", description = "Código do aeroporto de origem")
-        @NotBlank(message = "O código do aeroporto de origem é obrigatório.") String origemCodigo,
+        @Schema(example = "GRU", description = "Codigo do aeroporto de origem")
+        @NotBlank(message = "O codigo do aeroporto de origem e obrigatorio.") String origemCodigo,
 
-        @Schema(example = "BSB", description = "Código do aeroporto de destino")
-        @NotBlank(message = "O código do aeroporto de destino é obrigatório.") String destinoCodigo,
+        @Schema(example = "BSB", description = "Codigo do aeroporto de destino")
+        @NotBlank(message = "O codigo do aeroporto de destino e obrigatorio.") String destinoCodigo,
 
-        @Schema(example = "873", description = "Distância orientada em quilômetros")
-        @Positive(message = "A distância em km deve ser positiva.") double distanciaKm
+        @Schema(example = "873", description = "Distancia orientada em quilometros")
+        @Positive(message = "A distancia em km deve ser positiva.") double distanciaKm
 ) {}

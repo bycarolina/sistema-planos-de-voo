@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/planos-voo")
-@Tag(name = "6. Planos de Voo", description = "Ciclo completo de criação, edição, validação, aprovação, abandono e cancelamento")
+@Tag(name = "6. Planos de Voo", description = "Ciclo completo de criacao, edicao, validacao, aprovacao, abandono e cancelamento")
 public class PlanoVooController {
 
     private final CriarPlanoVooUseCase criarPlanoUseCase;
@@ -53,7 +53,7 @@ public class PlanoVooController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Atualizar dados básicos de um plano EM_EDICAO")
+    @Operation(summary = "Atualizar dados basicos de um plano EM_EDICAO")
     public PlanoVooResponse atualizarDadosBasicos(Principal principal, @PathVariable UUID id, @Valid @RequestBody CriarPlanoVooRequest req) {
         var plano = criarPlanoUseCase.atualizarDadosBasicos(principal.getName(),
                 id, req.pilotoId(), req.aeronavePrefixo(), req.origemCodigo(), req.destinoCodigo(), req.dataHoraPartida());
@@ -61,7 +61,7 @@ public class PlanoVooController {
     }
 
     @PutMapping("/{id}/percurso")
-    @Operation(summary = "Definir ou alterar a sequência ordenada de trechos de um plano EM_EDICAO")
+    @Operation(summary = "Definir ou alterar a sequencia ordenada de trechos de um plano EM_EDICAO")
     public PlanoVooResponse definirPercurso(Principal principal, @PathVariable UUID id, @Valid @RequestBody DefinirPercursoRequest req) {
         List<TrechoInput> inputs = req.trechos().stream()
                 .map(t -> new TrechoInput(
@@ -72,7 +72,7 @@ public class PlanoVooController {
     }
 
     @GetMapping
-    @Operation(summary = "Listar planos de voo (opcionalmente filtrando por situação)")
+    @Operation(summary = "Listar planos de voo (opcionalmente filtrando por situacao)")
     public List<PlanoVooResponse> listar(Principal principal, @RequestParam(required = false) SituacaoPlano situacao) {
         return consultarPlanoUseCase.listar(principal.getName(), situacao).stream().map(PlanoVooResponse::from).toList();
     }

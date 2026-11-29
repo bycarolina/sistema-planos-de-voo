@@ -23,7 +23,7 @@ public class GerenciarPilotoService implements GerenciarPilotoUseCase {
     public Piloto cadastrar(String identificador, String nome) {
         String idNormalizado = identificador.trim();
         if (pilotoPort.existePorIdentificador(idNormalizado)) {
-            throw new DominioException("Já existe um piloto cadastrado com o identificador: " + idNormalizado);
+            throw new DominioException("Ja existe um piloto cadastrado com o identificador: " + idNormalizado);
         }
         return pilotoPort.salvar(new Piloto(idNormalizado, nome));
     }
@@ -38,6 +38,6 @@ public class GerenciarPilotoService implements GerenciarPilotoUseCase {
     @Transactional(readOnly = true)
     public Piloto buscarPorIdentificador(String identificador) {
         return pilotoPort.buscarPorIdentificador(identificador.trim())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Piloto não encontrado: " + identificador));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Piloto nao encontrado: " + identificador));
     }
 }

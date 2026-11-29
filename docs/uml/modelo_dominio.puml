@@ -59,6 +59,7 @@ package "domain.model" {
   }
 
   class PlanoVoo <<Aggregate Root>> {
+    - criador : String
     - id : UUID
     - dataHoraPartida : LocalDateTime
     - situacao : SituacaoPlano
@@ -68,6 +69,7 @@ package "domain.model" {
     + abandonar() : void
     + cancelar(instanteAtual : LocalDateTime) : void
     + garantirEditavel() : void
+    + garantirProprietario(username : String) : void
   }
 
   class ReservaAerovia <<Entity>> {
@@ -142,7 +144,7 @@ PlanoVoo --> "1" Piloto
 PlanoVoo --> "1" Aeronave
 PlanoVoo --> "1" Aeroporto : origem
 PlanoVoo --> "1" Aeroporto : destino
-PlanoVoo *-- "1..*" Trecho
+PlanoVoo *-- "0..*" Trecho
 PlanoVoo --> SituacaoPlano
 
 Trecho --> "1" Aerovia

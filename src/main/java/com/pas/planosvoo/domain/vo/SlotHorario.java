@@ -6,9 +6,9 @@ import java.util.Objects;
 
 public record SlotHorario(LocalDate data, int horaInicio) {
     public SlotHorario {
-        Objects.requireNonNull(data, "A data do slot é obrigatória.");
+        Objects.requireNonNull(data, "A data do slot e obrigatoria.");
         if (horaInicio < 0 || horaInicio > 23) {
-            throw new DominioException("A hora de início do slot deve estar entre 0 e 23.");
+            throw new DominioException("A hora de inicio do slot deve estar entre 0 e 23.");
         }
     }
 

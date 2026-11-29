@@ -40,7 +40,7 @@ class ValidadorPlanoVooServiceTest {
         validador = new ValidadorPlanoVooService(new CalculadorSlotsService());
 
         poa = new Aeroporto("POA", "Porto Alegre", 41);
-        fln = new Aeroporto("FLN", "Florianópolis", 16);
+        fln = new Aeroporto("FLN", "Florianopolis", 16);
         gru = new Aeroporto("GRU", "Guarulhos", 115);
         r1 = new Aerovia("R1", poa, fln, 363);
         r2 = new Aerovia("R2", poa, gru, 865);

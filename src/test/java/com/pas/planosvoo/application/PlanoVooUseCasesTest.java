@@ -60,7 +60,7 @@ class PlanoVooUseCasesTest {
                 planoPort, reservaAeroviaPort, reservaVagaPort, fixedClock);
 
         Aeroporto poa = new Aeroporto("POA", "Porto Alegre", 41);
-        Aeroporto fln = new Aeroporto("FLN", "Florianópolis", 16);
+        Aeroporto fln = new Aeroporto("FLN", "Florianopolis", 16);
         Aerovia r1 = new Aerovia("R1", poa, fln, 363);
         Piloto piloto = new Piloto("PIL-001", "Helena");
         Aeronave pax = new AeronaveComercialPassageiros("PR-PAX", 800, 3000, "VoeBrasil", 180);

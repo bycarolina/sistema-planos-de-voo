@@ -31,7 +31,7 @@ public class DefinirPercursoService implements DefinirPercursoUseCase {
     @Transactional
     public PlanoVoo executar(String username, UUID planoId, List<TrechoInput> trechosInput) {
         PlanoVoo plano = planoVooPort.buscarPorId(planoId)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + planoId));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo nao encontrado: " + planoId));
         plano.garantirProprietario(username);
         plano.garantirEditavel();
 
@@ -41,7 +41,7 @@ public class DefinirPercursoService implements DefinirPercursoUseCase {
         for (int i = 0; i < trechosInput.size(); i++) {
             TrechoInput input = trechosInput.get(i);
             Aerovia aerovia = aeroviaPort.buscarPorIdentificador(input.aeroviaId().trim().toUpperCase())
-                    .orElseThrow(() -> new RecursoNaoEncontradoException("Aerovia não encontrada: " + input.aeroviaId()));
+                    .orElseThrow(() -> new RecursoNaoEncontradoException("Aerovia nao encontrada: " + input.aeroviaId()));
 
             LocalDateTime chegadaCalculada = aerovia.calcularHorarioChegada(input.horarioEntrada(), velocidadeCruzeiro);
 

@@ -39,13 +39,13 @@ public class CriarPlanoVooService implements CriarPlanoVooUseCase {
                              String origemCodigo, String destinoCodigo,
                              LocalDateTime dataHoraPartida) {
         Piloto piloto = pilotoPort.buscarPorIdentificador(pilotoId.trim())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Piloto não encontrado: " + pilotoId));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Piloto nao encontrado: " + pilotoId));
         Aeronave aeronave = aeronavePort.buscarPorPrefixo(aeronavePrefixo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeronave não encontrada: " + aeronavePrefixo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeronave nao encontrada: " + aeronavePrefixo));
         Aeroporto origem = aeroportoPort.buscarPorCodigo(origemCodigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de origem não encontrado: " + origemCodigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de origem nao encontrado: " + origemCodigo));
         Aeroporto destino = aeroportoPort.buscarPorCodigo(destinoCodigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de destino não encontrado: " + destinoCodigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de destino nao encontrado: " + destinoCodigo));
 
         PlanoVoo plano = new PlanoVoo(null, username, piloto, aeronave, origem, destino, dataHoraPartida);
         return planoVooPort.salvar(plano);
@@ -57,18 +57,18 @@ public class CriarPlanoVooService implements CriarPlanoVooUseCase {
                                           String origemCodigo, String destinoCodigo,
                                           LocalDateTime dataHoraPartida) {
         PlanoVoo plano = planoVooPort.buscarPorId(planoId)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + planoId));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo nao encontrado: " + planoId));
         plano.garantirProprietario(username);
         plano.garantirEditavel();
 
         Piloto piloto = pilotoPort.buscarPorIdentificador(pilotoId.trim())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Piloto não encontrado: " + pilotoId));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Piloto nao encontrado: " + pilotoId));
         Aeronave aeronave = aeronavePort.buscarPorPrefixo(aeronavePrefixo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeronave não encontrada: " + aeronavePrefixo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeronave nao encontrada: " + aeronavePrefixo));
         Aeroporto origem = aeroportoPort.buscarPorCodigo(origemCodigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de origem não encontrado: " + origemCodigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de origem nao encontrado: " + origemCodigo));
         Aeroporto destino = aeroportoPort.buscarPorCodigo(destinoCodigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de destino não encontrado: " + destinoCodigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto de destino nao encontrado: " + destinoCodigo));
 
         plano.atualizarDadosBasicos(piloto, aeronave, origem, destino, dataHoraPartida);
         return planoVooPort.salvar(plano);

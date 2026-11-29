@@ -12,7 +12,7 @@ public class AeronaveComercialCarga extends Aeronave {
                                   String companhiaAerea, double capacidadeCargaToneladas) {
         super(prefixo, velocidadeCruzeiroKmh, autonomiaNominalKm);
         if (companhiaAerea == null || companhiaAerea.isBlank()) {
-            throw new DominioException("A companhia aérea é obrigatória.");
+            throw new DominioException("A companhia aerea e obrigatoria.");
         }
         if (capacidadeCargaToneladas <= 0) {
             throw new DominioException("A capacidade de carga em toneladas deve ser positiva.");

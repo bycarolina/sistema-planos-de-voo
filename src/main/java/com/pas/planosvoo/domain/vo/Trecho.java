@@ -20,24 +20,24 @@ public record Trecho(
         if (ordem < 1) {
             throw new DominioException("A ordem do trecho deve ser maior ou igual a 1.");
         }
-        Objects.requireNonNull(aerovia, "A aerovia do trecho é obrigatória.");
-        Objects.requireNonNull(horarioEntrada, "O horário de entrada do trecho é obrigatório.");
-        Objects.requireNonNull(horarioChegada, "O horário de chegada do trecho é obrigatório.");
-        Objects.requireNonNull(tipoPassagem, "O tipo de passagem no destino do trecho é obrigatório.");
+        Objects.requireNonNull(aerovia, "A aerovia do trecho e obrigatoria.");
+        Objects.requireNonNull(horarioEntrada, "O horario de entrada do trecho e obrigatorio.");
+        Objects.requireNonNull(horarioChegada, "O horario de chegada do trecho e obrigatorio.");
+        Objects.requireNonNull(tipoPassagem, "O tipo de passagem no destino do trecho e obrigatorio.");
 
         if (tipoPassagem == TipoPassagem.SOBREVOO) {
             if (vagaPretendida != null) {
-                throw new DominioException("Trecho " + ordem + " com sobrevoo não deve informar vaga pretendida.");
+                throw new DominioException("Trecho " + ordem + " com sobrevoo nao deve informar vaga pretendida.");
             }
             if (tempoPermanenciaMinutos != 0) {
-                throw new DominioException("Trecho " + ordem + " com sobrevoo deve ter tempo de permanência igual a zero.");
+                throw new DominioException("Trecho " + ordem + " com sobrevoo deve ter tempo de permanencia igual a zero.");
             }
         } else {
             if (vagaPretendida == null || vagaPretendida < 1) {
-                throw new DominioException("Trecho " + ordem + " com pouso deve informar uma vaga pretendida válida (>= 1).");
+                throw new DominioException("Trecho " + ordem + " com pouso deve informar uma vaga pretendida valida (>= 1).");
             }
             if (tempoPermanenciaMinutos <= 0) {
-                throw new DominioException("Trecho " + ordem + " com pouso deve ter tempo de permanência positivo em minutos.");
+                throw new DominioException("Trecho " + ordem + " com pouso deve ter tempo de permanencia positivo em minutos.");
             }
         }
     }

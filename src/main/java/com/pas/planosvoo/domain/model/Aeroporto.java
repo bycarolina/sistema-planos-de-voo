@@ -10,10 +10,10 @@ public class Aeroporto {
 
     public Aeroporto(String codigo, String nome, int totalVagas) {
         if (codigo == null || codigo.isBlank()) {
-            throw new DominioException("O código do aeroporto é obrigatório.");
+            throw new DominioException("O codigo do aeroporto e obrigatorio.");
         }
         if (nome == null || nome.isBlank()) {
-            throw new DominioException("O nome do aeroporto é obrigatório.");
+            throw new DominioException("O nome do aeroporto e obrigatorio.");
         }
         if (totalVagas <= 0) {
             throw new DominioException("O aeroporto deve possuir ao menos 1 vaga.");

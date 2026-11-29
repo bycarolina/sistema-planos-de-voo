@@ -9,8 +9,8 @@ spring:
         enabled: false
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/planos_voo}
-    username: ${SPRING_DATASOURCE_USERNAME:pas_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:pas_password}
+    username: ${SPRING_DATASOURCE_USERNAME:gestao_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:gestao_password}
   jpa:
     hibernate:
       ddl-auto: update

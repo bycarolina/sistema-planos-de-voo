@@ -1,18 +1,25 @@
 @startuml C4_Containers
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-Person(cliente, "Cliente HTTP", "Ferramenta de acesso e testes REST, como curl ou Postman.")
+Person(cliente, "Cliente HTTP", "Ferramenta de acesso e testes REST.")
 
 System_Boundary(sb, "Sistema de Gestão de Planos de Voo") {
-  Container(gateway, "API Gateway", "Spring Cloud Gateway - 8765", "Ponto de entrada das operações de negócio, com rotas explícitas e descoberta de instâncias.")
-  Container(naming, "Naming Server", "Netflix Eureka - 8761", "Mantém o registro das instâncias dos serviços.")
-  Container(api, "Backend API REST", "Java 17+, Spring Boot 3 - 8080", "Arquitetura Hexagonal + DDD, com Spring Security para autenticação e controle de acesso.")
-  ContainerDb(db, "Banco de Dados Relacional", "PostgreSQL 16 - 5432", "Persiste aeroportos, aerovias, aeronaves, pilotos, planos de voo e reservas.")
+    Container(gateway, "API Gateway", "Spring Cloud Gateway - 8765", "Encaminhamento das requisições.")
+    Container(naming, "Naming Server", "Netflix Eureka - 8761", "Registro e descoberta de serviços.")
+    Container(gestao, "Gestão de Planos de Voo", "Spring Boot - 8080", "Planos, pilotos, aeronaves, usuários e reservas.")
+    Container(cadastro, "Cadastro", "Spring Boot - 8081", "Aeroportos, vagas cadastradas e aerovias.")
+    ContainerDb(dbGestao, "planos_voo", "PostgreSQL", "Dados da gestão e reservas.")
+    ContainerDb(dbCadastro, "cadastro_voo", "PostgreSQL", "Cadastro da malha aérea.")
 }
 
-Rel(cliente, gateway, "Envia requisições de negócio", "HTTP / JSON")
-Rel(gateway, api, "Encaminha requisições por nome lógico", "HTTP / JSON")
-Rel(gateway, naming, "Registra instância e consulta serviços", "Eureka")
-Rel(api, naming, "Registra instância e envia heartbeats", "Eureka")
-Rel(api, db, "Lê e grava entidades e reservas", "JDBC / SQL")
+Rel(cliente, gateway, "Envia requisições", "HTTP Basic / JSON")
+Rel(gateway, gestao, "Encaminha operações de gestão", "HTTP / JSON")
+Rel(gateway, cadastro, "Encaminha operações de cadastro", "HTTP / JSON")
+Rel(gateway, naming, "Registro e descoberta", "Eureka")
+Rel(gestao, naming, "Registro e descoberta", "Eureka")
+Rel(cadastro, naming, "Registro e descoberta", "Eureka")
+Rel(gestao, cadastro, "Consulta aeroportos e aerovias", "HTTP / JSON")
+Rel(cadastro, gestao, "Valida credenciais de usuários", "HTTP Basic")
+Rel(gestao, dbGestao, "Persiste dados", "JDBC")
+Rel(cadastro, dbCadastro, "Persiste dados", "JDBC")
 @enduml

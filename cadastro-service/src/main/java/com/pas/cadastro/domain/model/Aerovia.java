@@ -13,15 +13,15 @@ public class Aerovia {
 
     public Aerovia(String identificador, Aeroporto origem, Aeroporto destino, double distanciaKm) {
         if (identificador == null || identificador.isBlank()) {
-            throw new DominioException("O identificador da aerovia é obrigatório.");
+            throw new DominioException("O identificador da aerovia e obrigatorio.");
         }
-        Objects.requireNonNull(origem, "O aeroporto de origem é obrigatório.");
-        Objects.requireNonNull(destino, "O aeroporto de destino é obrigatório.");
+        Objects.requireNonNull(origem, "O aeroporto de origem e obrigatorio.");
+        Objects.requireNonNull(destino, "O aeroporto de destino e obrigatorio.");
         if (origem.equals(destino)) {
             throw new DominioException("Origem e destino da aerovia devem ser diferentes.");
         }
         if (distanciaKm <= 0) {
-            throw new DominioException("A distância da aerovia deve ser positiva.");
+            throw new DominioException("A distancia da aerovia deve ser positiva.");
         }
         this.identificador = identificador.trim().toUpperCase();
         this.origem = origem;

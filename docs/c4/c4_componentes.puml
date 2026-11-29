@@ -2,15 +2,18 @@
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
 Container_Ext(gateway, "API Gateway", "Spring Cloud Gateway")
-ContainerDb(db, "PostgreSQL", "Banco Relacional")
+ContainerDb(db, "planos_voo", "PostgreSQL")
 
-Container_Boundary(api, "Backend API REST (Spring Boot)") {
+Container_Ext(cadastro, "Cadastro", "Spring Boot")
+
+Container_Boundary(api, "Gestão de Planos de Voo (Spring Boot)") {
   Component(security, "Security", "Spring Security", "Autentica usuários com HTTP Basic e controla o acesso conforme os perfis.")
   Component(webAdapter, "REST Adapter (adapter.in.rest)", "Spring Web MVC Controllers", "Controllers finos sem lógica de negócio: validam DTOs HTTP e invocam Portas de Entrada.")
   Component(inputPorts, "Input Ports (application.port.in)", "Interfaces Java", "Contratos explícitos dos casos de uso da aplicação.")
   Component(usecases, "Application Use Cases (application.usecase)", "Spring @Service / @Transactional", "Orquestram fluxos, transações atômicas e acessam apenas as Portas de Saída.")
   Component(outputPorts, "Persistence Output Ports (application.port.out.persistence)", "Interfaces Java", "Interfaces segregadas de persistência (DIP/ISP).")
   Component(cadastroPorts, "Cadastro Output Ports (application.port.out.cadastro)", "Interfaces Java", "Contratos de consulta da rede aerea.")
+  Component(httpAdapter, "HTTP Adapter (adapter.out.http)", "Spring RestClient", "Consulta remota ao serviço de cadastro.")
   Component(messagingPort, "Messaging Output Port (application.port.out.messaging)", "Interface Java", "Contrato de comunicacao das aprovacoes.")
   Component(messagingAdapter, "Messaging Adapter (adapter.out.messaging)", "Spring Component", "Adaptador local provisorio que registra solicitacoes no log.")
   Component(domainCore, "Domain Core (domain.model, vo, policy, service)", "Java Puro", "Entidades ricas, Value Objects, políticas por categoria de aeronave e motor de validação/slots.")
@@ -26,8 +29,10 @@ Rel(usecases, outputPorts, "Persiste e consulta dados via portas")
 Rel(persistenceAdapter, outputPorts, "Implementa portas de saída (DIP)")
 Rel(persistenceAdapter, db, "Executa queries e transações", "JDBC")
 Rel(usecases, cadastroPorts, "Consulta a rede aerea")
-Rel(outputPorts, cadastroPorts, "Estende contratos de consulta")
-Rel(persistenceAdapter, cadastroPorts, "Atende consultas locais")
+Rel(httpAdapter, cadastroPorts, "Implementa portas de consulta")
+Rel(httpAdapter, cadastro, "Consulta aeroportos e aerovias", "HTTP / JSON")
 Rel(usecases, messagingPort, "Solicita publicacao da aprovacao")
 Rel(messagingAdapter, messagingPort, "Implementa contrato")
+Rel(security, outputPorts, "Consulta usuários")
+Rel(persistenceAdapter, cadastroPorts, "Reconstrói objetos de domínio por identificadores")
 @enduml

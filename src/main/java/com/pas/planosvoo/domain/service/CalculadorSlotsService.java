@@ -11,10 +11,10 @@ import java.util.Objects;
 public class CalculadorSlotsService {
 
     public List<SlotHorario> calcularSlots(LocalDateTime inicio, LocalDateTime fim) {
-        Objects.requireNonNull(inicio, "O horário inicial é obrigatório.");
-        Objects.requireNonNull(fim, "O horário final é obrigatório.");
+        Objects.requireNonNull(inicio, "O horario inicial e obrigatorio.");
+        Objects.requireNonNull(fim, "O horario final e obrigatorio.");
         if (!fim.isAfter(inicio)) {
-            throw new DominioException("O horário final (" + fim + ") deve ser posterior ao inicial (" + inicio + ").");
+            throw new DominioException("O horario final (" + fim + ") deve ser posterior ao inicial (" + inicio + ").");
         }
 
         LocalDateTime cursor = inicio.truncatedTo(ChronoUnit.HOURS);

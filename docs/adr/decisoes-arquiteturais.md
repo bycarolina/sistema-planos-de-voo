@@ -58,3 +58,16 @@
 - **Decisão Adotada:** Implementar autenticação com Spring Security e HTTP Basic, utilizando BCrypt para armazenar as senhas.
 - **Funcionamento:** O sistema possui dois perfis: ADMIN e OPERADOR. O administrador pode cadastrar usuários, enquanto os operadores podem consultar e gerenciar seus próprios planos de voo.
 - **Justificativa:** Controlar o acesso às operações do sistema e impedir que um operador consulte ou altere planos pertencentes a outro usuário.
+
+
+## ADR-11: Extração do Serviço de Cadastro
+
+- **Decisão Adotada:** Separar o cadastro de aeroportos e aerovias em um microsserviço independente, com banco de dados próprio.
+- **Alternativas Consideradas:** Manter o cadastro no backend ou compartilhar as tabelas entre os serviços.
+- **Justificativa:** Isolar as responsabilidades e a persistência dos serviços. A gestão mantém os planos e as reservas, consultando os dados da malha aérea por HTTP.
+
+## ADR-12: Comunicação HTTP entre Serviços
+
+- **Decisão Adotada:** Utilizar RestClient, interfaces HTTP e descoberta de serviços pelo Eureka. As consultas são realizadas por adaptadores de saída.
+- **Justificativa:** Preservar a arquitetura hexagonal e distinguir recursos inexistentes (404) de falhas de comunicação (503).
+- **Consequências:** As chamadas possuem limites de tempo de conexão e leitura. O cadastro consulta a gestão para autenticar usuários e disponibiliza uma credencial técnica restrita às consultas internas.

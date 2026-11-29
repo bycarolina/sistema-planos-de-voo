@@ -3,7 +3,7 @@ package com.pas.planosvoo.infrastructure.seed;
 import com.pas.planosvoo.application.dto.CadastrarAeronaveCommand;
 import com.pas.planosvoo.application.dto.TrechoInput;
 import com.pas.planosvoo.application.port.in.*;
-import com.pas.planosvoo.application.port.out.persistence.AeroportoPersistencePort;
+import com.pas.planosvoo.application.port.out.persistence.PilotoPersistencePort;
 import com.pas.planosvoo.domain.model.PlanoVoo;
 import com.pas.planosvoo.domain.enums.TipoPassagem;
 import java.time.LocalDate;
@@ -25,9 +25,7 @@ public class DataSeeder implements CommandLineRunner {
 
     public static final LocalDate DATA_REFERENCIA = LocalDate.of(2026, 12, 15);
 
-    private final AeroportoPersistencePort aeroportoPort;
-    private final GerenciarAeroportoUseCase aeroportoUseCase;
-    private final GerenciarAeroviaUseCase aeroviaUseCase;
+    private final PilotoPersistencePort pilotoPort;
     private final GerenciarPilotoUseCase pilotoUseCase;
     private final GerenciarAeronaveUseCase aeronaveUseCase;
     private final CriarPlanoVooUseCase criarPlanoUseCase;
@@ -35,18 +33,14 @@ public class DataSeeder implements CommandLineRunner {
     private final AprovarPlanoVooUseCase aprovarPlanoUseCase;
     private final CancelarPlanoVooUseCase cancelarPlanoUseCase;
 
-    public DataSeeder(AeroportoPersistencePort aeroportoPort,
-                      GerenciarAeroportoUseCase aeroportoUseCase,
-                      GerenciarAeroviaUseCase aeroviaUseCase,
+    public DataSeeder(PilotoPersistencePort pilotoPort,
                       GerenciarPilotoUseCase pilotoUseCase,
                       GerenciarAeronaveUseCase aeronaveUseCase,
                       CriarPlanoVooUseCase criarPlanoUseCase,
                       DefinirPercursoUseCase definirPercursoUseCase,
                       AprovarPlanoVooUseCase aprovarPlanoUseCase,
                       CancelarPlanoVooUseCase cancelarPlanoUseCase) {
-        this.aeroportoPort = aeroportoPort;
-        this.aeroportoUseCase = aeroportoUseCase;
-        this.aeroviaUseCase = aeroviaUseCase;
+        this.pilotoPort = pilotoPort;
         this.pilotoUseCase = pilotoUseCase;
         this.aeronaveUseCase = aeronaveUseCase;
         this.criarPlanoUseCase = criarPlanoUseCase;
@@ -57,28 +51,12 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (!aeroportoPort.listarTodos().isEmpty()) {
-            log.info("Base de dados já inicializada. Ignorando carga inicial.");
+        if (!pilotoPort.listarTodos().isEmpty()) {
+            log.info("Base de dados ja inicializada. Ignorando carga inicial.");
             return;
         }
 
-        log.info("Iniciando carga de dados inicial. Data de referência: {}", DATA_REFERENCIA);
-
-        // 1. Aeroportos iniciais
-        aeroportoUseCase.cadastrar("POA", "Aeroporto Internacional Salgado Filho - Porto Alegre", 41);
-        aeroportoUseCase.cadastrar("FLN", "Aeroporto Internacional de Florianópolis/Hercílio Luz", 16);
-        aeroportoUseCase.cadastrar("CWB", "Aeroporto Internacional Afonso Pena - Curitiba", 26);
-        aeroportoUseCase.cadastrar("GRU", "Aeroporto Internacional de São Paulo/Guarulhos", 115);
-
-        // 2. Aerovias iniciais
-        aeroviaUseCase.cadastrar("R1", "POA", "FLN", 363);
-        aeroviaUseCase.cadastrar("R2", "POA", "GRU", 865);
-        aeroviaUseCase.cadastrar("R3", "GRU", "POA", 865);
-        aeroviaUseCase.cadastrar("R4", "FLN", "CWB", 245);
-        aeroviaUseCase.cadastrar("R5", "CWB", "FLN", 245);
-        aeroviaUseCase.cadastrar("R6", "CWB", "GRU", 360);
-        aeroviaUseCase.cadastrar("R7", "GRU", "CWB", 360);
-        aeroviaUseCase.cadastrar("R8", "FLN", "POA", 363);
+        log.info("Iniciando carga de dados inicial. Data de referencia: {}", DATA_REFERENCIA);
 
         // 3. Pilotos
         pilotoUseCase.cadastrar("PIL-001", "Comandante Helena Silva");
@@ -87,9 +65,9 @@ public class DataSeeder implements CommandLineRunner {
 
         // 4. Aeronaves das 3 categorias
         aeronaveUseCase.cadastrar(new CadastrarAeronaveCommand(
-                "PT-ABC", "PARTICULAR", 400.0, 1200.0, "AeroManutenção Sul Ltda", null, null, null));
+                "PT-ABC", "PARTICULAR", 400.0, 1200.0, "AeroManutencao Sul Ltda", null, null, null));
         aeronaveUseCase.cadastrar(new CadastrarAeronaveCommand(
-                "PR-PAX", "COMERCIAL_PASSAGEIROS", 800.0, 3000.0, null, "VoeBrasil Linhas Aéreas", 180, null));
+                "PR-PAX", "COMERCIAL_PASSAGEIROS", 800.0, 3000.0, null, "VoeBrasil Linhas Aereas", 180, null));
         aeronaveUseCase.cadastrar(new CadastrarAeronaveCommand(
                 "PR-CRG", "COMERCIAL_CARGA", 750.0, 2500.0, null, "CargoSul Express", null, 45.5));
 
@@ -129,7 +107,7 @@ public class DataSeeder implements CommandLineRunner {
         ));
         aprovarPlanoUseCase.executar("operador1", p4.getId());
 
-        // 6. Plano APROVADO no passado (para demonstrar que não pode ser cancelado)
+        // 6. Plano APROVADO no passado (para demonstrar que nao pode ser cancelado)
         LocalDateTime partidaPassada = LocalDateTime.of(2026, 1, 10, 9, 0, 0);
         PlanoVoo pPassado = criarPlanoUseCase.executar("operador1", "PIL-002", "PR-PAX", "POA", "GRU", partidaPassada);
         pPassado = definirPercursoUseCase.executar("operador1", pPassado.getId(), List.of(
@@ -153,6 +131,6 @@ public class DataSeeder implements CommandLineRunner {
         aprovarPlanoUseCase.executar("operador1", pCancelado.getId());
         cancelarPlanoUseCase.executar("operador1", pCancelado.getId());
 
-        log.info("Carga inicial concluída com sucesso! Aerovias ocupadas em {}: R1, R2, R3, R4, R6, R7 (6/8 = 75%).", DATA_REFERENCIA);
+        log.info("Carga inicial concluida com sucesso! Aerovias ocupadas em {}: R1, R2, R3, R4, R6, R7 (6/8 = 75%).", DATA_REFERENCIA);
     }
 }

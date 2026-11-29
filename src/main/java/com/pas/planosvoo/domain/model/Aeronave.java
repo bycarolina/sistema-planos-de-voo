@@ -13,7 +13,7 @@ public abstract class Aeronave {
 
     protected Aeronave(String prefixo, double velocidadeCruzeiroKmh, double autonomiaNominalKm) {
         if (prefixo == null || prefixo.isBlank()) {
-            throw new DominioException("O prefixo da aeronave é obrigatório.");
+            throw new DominioException("O prefixo da aeronave e obrigatorio.");
         }
         if (velocidadeCruzeiroKmh <= 0) {
             throw new DominioException("A velocidade de cruzeiro deve ser positiva.");

@@ -58,7 +58,7 @@ public class ValidadorPlanoVooService {
                 }
             }
             if (ultimo && !aerovia.getDestino().equals(plano.getDestino())) {
-                erros.add("O destino da última aerovia (" + aerovia.getDestino().getCodigo()
+                erros.add("O destino da ultima aerovia (" + aerovia.getDestino().getCodigo()
                         + ") difere do destino final do plano (" + plano.getDestino().getCodigo() + ").");
             }
 
@@ -68,8 +68,8 @@ public class ValidadorPlanoVooService {
 
             if (!atual.horarioEntrada().truncatedTo(ChronoUnit.SECONDS)
                     .equals(entradaEsperada.truncatedTo(ChronoUnit.SECONDS))) {
-                erros.add("Trecho " + atual.ordem() + ": horário de entrada informado (" + atual.horarioEntrada()
-                        + ") incompatível com a duração/chegada calculada esperada (" + entradaEsperada + ").");
+                erros.add("Trecho " + atual.ordem() + ": horario de entrada informado (" + atual.horarioEntrada()
+                        + ") incompativel com a duracao/chegada calculada esperada (" + entradaEsperada + ").");
             }
 
             LocalDateTime chegadaCalculada = aerovia.calcularHorarioChegada(
@@ -77,19 +77,19 @@ public class ValidadorPlanoVooService {
 
             if (!atual.horarioChegada().truncatedTo(ChronoUnit.SECONDS)
                     .equals(chegadaCalculada.truncatedTo(ChronoUnit.SECONDS))) {
-                erros.add("Trecho " + atual.ordem() + ": horário de chegada (" + atual.horarioChegada()
-                        + ") incompatível com a duração calculada (" + chegadaCalculada + ").");
+                erros.add("Trecho " + atual.ordem() + ": horario de chegada (" + atual.horarioChegada()
+                        + ") incompativel com a duracao calculada (" + chegadaCalculada + ").");
             }
 
             if (!RegraOperacaoAeronave.isAltitudeGeralValida(atual.altitudePes())) {
                 erros.add("Trecho " + atual.ordem() + ": altitude " + atual.altitudePes()
-                        + " inválida (permitido de 25.000 a 35.000 pés em incrementos de 1.000).");
+                        + " invalida (permitido de 25.000 a 35.000 pes em incrementos de 1.000).");
             }
             erros.addAll(regraAeronave.validar(atual));
 
             distanciaAcumulada += aerovia.getDistanciaKm();
             if (distanciaAcumulada > autonomiaSegura) {
-                erros.add(String.format("Trecho %d: distância acumulada sem reabastecimento (%.1f km) excede 85%% da autonomia (%.1f km).",
+                erros.add(String.format("Trecho %d: distancia acumulada sem reabastecimento (%.1f km) excede 85%% da autonomia (%.1f km).",
                         atual.ordem(), distanciaAcumulada, autonomiaSegura));
             }
             if (atual.tipoPassagem() == TipoPassagem.POUSO) {
@@ -97,7 +97,7 @@ public class ValidadorPlanoVooService {
             }
 
             if (ultimo && atual.tipoPassagem() != TipoPassagem.POUSO) {
-                erros.add("O último trecho deve obrigatoriamente realizar POUSO no aeroporto de destino final.");
+                erros.add("O ultimo trecho deve obrigatoriamente realizar POUSO no aeroporto de destino final.");
             }
 
             List<SlotHorario> slotsAerovia = calculadorSlots.calcularSlots(atual.horarioEntrada(), atual.horarioChegada());
@@ -106,7 +106,7 @@ public class ValidadorPlanoVooService {
                 if (!slotsAeroviaNoProprioPlano.add(chaveSlot)
                         || verificadorDisponibilidade.aeroviaOcupada(aerovia.getIdentificador(), atual.altitudePes(), slot)) {
                     erros.add("Conflito na aerovia " + aerovia.getIdentificador()
-                            + " na altitude " + atual.altitudePes() + " pés no slot " + slot + ".");
+                            + " na altitude " + atual.altitudePes() + " pes no slot " + slot + ".");
                 }
             }
 
@@ -123,7 +123,7 @@ public class ValidadorPlanoVooService {
                         String chaveVaga = aeroportoPouso.getCodigo() + "|" + vaga + "|" + slot;
                         if (!slotsVagaNoProprioPlano.add(chaveVaga)
                                 || verificadorDisponibilidade.vagaOcupada(aeroportoPouso.getCodigo(), vaga, slot)) {
-                            erros.add("Vaga " + vaga + " indisponível no aeroporto "
+                            erros.add("Vaga " + vaga + " indisponivel no aeroporto "
                                     + aeroportoPouso.getCodigo() + " no slot " + slot + ".");
                         }
                     }

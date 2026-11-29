@@ -24,7 +24,11 @@ spring:
         - id: planos-voo-backend
           uri: lb://planos-voo-backend
           predicates:
-            - Path=/api/aeronaves/**,/api/aeroportos/**,/api/aerovias/**,/api/disponibilidade/**,/api/pilotos/**,/api/planos-voo/**,/api/usuarios-sistema/**
+            - Path=/api/aeronaves/**,/api/disponibilidade/**,/api/pilotos/**,/api/planos-voo/**,/api/usuarios-sistema/**
+        - id: cadastro-service
+          uri: lb://cadastro-service
+          predicates:
+            - Path=/api/aeroportos/**,/api/aerovias/**
 
 eureka:
   client:

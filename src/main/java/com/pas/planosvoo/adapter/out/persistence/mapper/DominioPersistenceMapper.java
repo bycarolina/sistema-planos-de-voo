@@ -7,7 +7,7 @@ import com.pas.planosvoo.domain.vo.Trecho;
 import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroportoPort;
 import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroviaPort;
 import com.pas.planosvoo.domain.exception.RecursoNaoEncontradoException;
-import org.springframework.context.annotation.Lazy;
+
 import java.util.List;
 import org.springframework.stereotype.Component;
 
@@ -18,8 +18,8 @@ public class DominioPersistenceMapper {
     private final ConsultaAeroviaPort aeroviaPort;
 
     public DominioPersistenceMapper(
-            @Lazy ConsultaAeroportoPort aeroportoPort,
-            @Lazy ConsultaAeroviaPort aeroviaPort) {
+            ConsultaAeroportoPort aeroportoPort,
+            ConsultaAeroviaPort aeroviaPort) {
         this.aeroportoPort = aeroportoPort;
         this.aeroviaPort = aeroviaPort;
     }
@@ -34,32 +34,6 @@ public class DominioPersistenceMapper {
         return aeroviaPort.buscarPorIdentificador(identificador)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(
                         "Aerovia nao encontrada: " + identificador));
-    }
-
-    public Aeroporto toDomain(AeroportoJpaEntity entity) {
-        return new Aeroporto(entity.getCodigo(), entity.getNome(), entity.getTotalVagas());
-    }
-
-    public AeroportoJpaEntity toEntity(Aeroporto domain) {
-        return new AeroportoJpaEntity(domain.getCodigo(), domain.getNome(), domain.getTotalVagas());
-    }
-
-    public Aerovia toDomain(AeroviaJpaEntity entity) {
-        return new Aerovia(
-                entity.getIdentificador(),
-                toDomain(entity.getOrigem()),
-                toDomain(entity.getDestino()),
-                entity.getDistanciaKm()
-        );
-    }
-
-    public AeroviaJpaEntity toEntity(Aerovia domain) {
-        return new AeroviaJpaEntity(
-                domain.getIdentificador(),
-                toEntity(domain.getOrigem()),
-                toEntity(domain.getDestino()),
-                domain.getDistanciaKm()
-        );
     }
 
     public Piloto toDomain(PilotoJpaEntity entity) {

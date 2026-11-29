@@ -45,7 +45,7 @@ public class ConsultarDisponibilidadeService implements ConsultarDisponibilidade
     @Transactional(readOnly = true)
     public DisponibilidadeAeroviaOutput consultarAerovia(String aeroviaId, LocalDateTime inicio, LocalDateTime fim) {
         Aerovia aerovia = aeroviaPort.buscarPorIdentificador(aeroviaId.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aerovia não encontrada: " + aeroviaId));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aerovia nao encontrada: " + aeroviaId));
 
         List<SlotHorario> slots = calculadorSlots.calcularSlots(inicio, fim);
         Set<Integer> ocupadasSet = reservaAeroviaPort.buscarAltitudesOcupadas(aerovia.getIdentificador(), slots);
@@ -74,7 +74,7 @@ public class ConsultarDisponibilidadeService implements ConsultarDisponibilidade
     @Transactional(readOnly = true)
     public DisponibilidadeAeroportoOutput consultarAeroporto(String aeroportoCodigo, LocalDateTime inicio, LocalDateTime fim) {
         Aeroporto aeroporto = aeroportoPort.buscarPorCodigo(aeroportoCodigo.trim().toUpperCase())
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto não encontrado: " + aeroportoCodigo));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Aeroporto nao encontrado: " + aeroportoCodigo));
 
         List<SlotHorario> slots = calculadorSlots.calcularSlots(inicio, fim);
         Set<Integer> ocupadasSet = reservaVagaPort.buscarVagasOcupadas(aeroporto.getCodigo(), slots);

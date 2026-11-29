@@ -46,8 +46,8 @@ public class DomainBeansConfig {
                 .addSecurityItem(new SecurityRequirement()
                         .addList("basicAuth"))
                 .info(new Info()
-                        .title("API REST — Sistema de Gestão de Planos de Voo")
+                        .title("API REST - Sistema de Gestao de Planos de Voo")
                         .version("1.0.0")
-                        .description("Backend estruturado em Arquitetura Hexagonal (Ports & Adapters), DDD e SOLID. Data de referência para demonstração: 2026-12-15."));
+                        .description("Backend estruturado em Arquitetura Hexagonal (Ports & Adapters), DDD e SOLID. Data de referencia para demonstracao: 2026-12-15."));
     }
 }

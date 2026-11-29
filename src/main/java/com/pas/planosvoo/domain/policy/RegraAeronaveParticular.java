@@ -12,7 +12,7 @@ public class RegraAeronaveParticular implements RegraOperacaoAeronave {
     public List<String> validar(Trecho trecho) {
         List<String> erros = new ArrayList<>();
         if (!ALTITUDES_PERMITIDAS.contains(trecho.altitudePes())) {
-            erros.add("Trecho " + trecho.ordem() + ": aeronave particular só pode operar nas altitudes 25.000, 26.000 ou 27.000 pés.");
+            erros.add("Trecho " + trecho.ordem() + ": aeronave particular so pode operar nas altitudes 25.000, 26.000 ou 27.000 pes.");
         }
         return erros;
     }

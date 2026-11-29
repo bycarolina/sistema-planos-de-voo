@@ -34,7 +34,7 @@ public class CancelarPlanoVooService implements CancelarPlanoVooUseCase {
     @Transactional(rollbackFor = Exception.class)
     public PlanoVoo executar(String username, UUID planoId) {
         PlanoVoo plano = planoVooPort.buscarPorId(planoId)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo não encontrado: " + planoId));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Plano de voo nao encontrado: " + planoId));
         plano.garantirProprietario(username);
 
         plano.cancelar(LocalDateTime.now(clock));

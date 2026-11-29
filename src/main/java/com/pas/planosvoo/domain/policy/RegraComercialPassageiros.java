@@ -10,7 +10,7 @@ public class RegraComercialPassageiros implements RegraOperacaoAeronave {
         List<String> erros = new ArrayList<>();
         int alt = trecho.altitudePes();
         if (!RegraOperacaoAeronave.isAltitudeGeralValida(alt) || alt < 28_000) {
-            erros.add("Trecho " + trecho.ordem() + ": aeronave comercial de passageiros exige altitude igual ou superior a 28.000 pés (até 35.000 pés).");
+            erros.add("Trecho " + trecho.ordem() + ": aeronave comercial de passageiros exige altitude igual ou superior a 28.000 pes (ate 35.000 pes).");
         }
         return erros;
     }

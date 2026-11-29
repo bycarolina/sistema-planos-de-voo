@@ -34,28 +34,28 @@ public class PlanoVoo {
             throw new DominioException("O criador do plano e obrigatorio.");
         }
         this.criador = criador.trim();
-        this.piloto = Objects.requireNonNull(piloto, "O piloto é obrigatório.");
-        this.aeronave = Objects.requireNonNull(aeronave, "A aeronave é obrigatória.");
-        this.origem = Objects.requireNonNull(origem, "O aeroporto de origem é obrigatório.");
-        this.destino = Objects.requireNonNull(destino, "O aeroporto de destino é obrigatório.");
-        this.dataHoraPartida = Objects.requireNonNull(dataHoraPartida, "A data/hora de partida é obrigatória.");
-        this.situacao = Objects.requireNonNull(situacao, "A situação do plano é obrigatória.");
+        this.piloto = Objects.requireNonNull(piloto, "O piloto e obrigatorio.");
+        this.aeronave = Objects.requireNonNull(aeronave, "A aeronave e obrigatoria.");
+        this.origem = Objects.requireNonNull(origem, "O aeroporto de origem e obrigatorio.");
+        this.destino = Objects.requireNonNull(destino, "O aeroporto de destino e obrigatorio.");
+        this.dataHoraPartida = Objects.requireNonNull(dataHoraPartida, "A data/hora de partida e obrigatoria.");
+        this.situacao = Objects.requireNonNull(situacao, "A situacao do plano e obrigatoria.");
         this.trechos = new ArrayList<>(Objects.requireNonNullElse(trechosIniciais, List.of()));
     }
 
     public void atualizarDadosBasicos(Piloto piloto, Aeronave aeronave, Aeroporto origem,
                                       Aeroporto destino, LocalDateTime dataHoraPartida) {
         garantirEditavel();
-        this.piloto = Objects.requireNonNull(piloto, "O piloto é obrigatório.");
-        this.aeronave = Objects.requireNonNull(aeronave, "A aeronave é obrigatória.");
-        this.origem = Objects.requireNonNull(origem, "O aeroporto de origem é obrigatório.");
-        this.destino = Objects.requireNonNull(destino, "O aeroporto de destino é obrigatório.");
-        this.dataHoraPartida = Objects.requireNonNull(dataHoraPartida, "A data/hora de partida é obrigatória.");
+        this.piloto = Objects.requireNonNull(piloto, "O piloto e obrigatorio.");
+        this.aeronave = Objects.requireNonNull(aeronave, "A aeronave e obrigatoria.");
+        this.origem = Objects.requireNonNull(origem, "O aeroporto de origem e obrigatorio.");
+        this.destino = Objects.requireNonNull(destino, "O aeroporto de destino e obrigatorio.");
+        this.dataHoraPartida = Objects.requireNonNull(dataHoraPartida, "A data/hora de partida e obrigatoria.");
     }
 
     public void definirPercurso(List<Trecho> novosTrechos) {
         garantirEditavel();
-        Objects.requireNonNull(novosTrechos, "A lista de trechos não pode ser nula.");
+        Objects.requireNonNull(novosTrechos, "A lista de trechos nao pode ser nula.");
         this.trechos.clear();
         this.trechos.addAll(novosTrechos);
     }
@@ -71,19 +71,19 @@ public class PlanoVoo {
     }
 
     public void cancelar(LocalDateTime instanteAtual) {
-        Objects.requireNonNull(instanteAtual, "O instante atual é obrigatório para verificar cancelamento.");
+        Objects.requireNonNull(instanteAtual, "O instante atual e obrigatorio para verificar cancelamento.");
         if (this.situacao != SituacaoPlano.APROVADO) {
-            throw new DominioException("Somente planos APROVADOS podem ser cancelados. Situação atual: " + situacao);
+            throw new DominioException("Somente planos APROVADOS podem ser cancelados. Situacao atual: " + situacao);
         }
         if (!this.dataHoraPartida.isAfter(instanteAtual)) {
-            throw new DominioException("Não é possível cancelar um plano cuja partida já ocorreu.");
+            throw new DominioException("Nao e possivel cancelar um plano cuja partida ja ocorreu.");
         }
         this.situacao = SituacaoPlano.CANCELADO;
     }
 
     public void garantirEditavel() {
         if (this.situacao != SituacaoPlano.EM_EDICAO) {
-            throw new DominioException("Somente planos EM_EDICAO podem ser alterados, validados, aprovados ou abandonados. Situação atual: " + situacao);
+            throw new DominioException("Somente planos EM_EDICAO podem ser alterados, validados, aprovados ou abandonados. Situacao atual: " + situacao);
         }
     }
 

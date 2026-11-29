@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/aerovias")
-@Tag(name = "2. Aerovias", description = "Consulta e cadastro de aerovias orientadas (imutáveis após criação)")
+@Tag(name = "2. Aerovias", description = "Consulta e cadastro de aerovias orientadas (imutaveis apos criacao)")
 public class AeroviaController {
 
     private final GerenciarAeroviaUseCase useCase;
@@ -35,7 +35,7 @@ public class AeroviaController {
     }
 
     @PostMapping
-    @Operation(summary = "Cadastrar nova aerovia (não pode ser alterada ou removida posteriormente)")
+    @Operation(summary = "Cadastrar nova aerovia (nao pode ser alterada ou removida posteriormente)")
     public ResponseEntity<AeroviaResponse> cadastrar(@Valid @RequestBody AeroviaRequest request) {
         var criada = useCase.cadastrar(
                 request.identificador(), request.origemCodigo(), request.destinoCodigo(), request.distanciaKm());

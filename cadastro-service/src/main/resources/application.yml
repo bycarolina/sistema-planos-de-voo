@@ -9,8 +9,8 @@ spring:
         enabled: false
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/cadastro_voo}
-    username: ${SPRING_DATASOURCE_USERNAME:pas_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:pas_password}
+    username: ${SPRING_DATASOURCE_USERNAME:cadastro_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:cadastro_password}
   jpa:
     hibernate:
       ddl-auto: update
