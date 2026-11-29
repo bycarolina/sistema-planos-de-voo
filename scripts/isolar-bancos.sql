@@ -52,3 +52,25 @@ WHERE schemaname = 'public'
 \gexec
 
 GRANT USAGE, CREATE ON SCHEMA public TO cadastro_user;
+
+\connect postgres
+
+SELECT 'CREATE ROLE registro_user LOGIN PASSWORD ''registro_password'''
+WHERE NOT EXISTS (
+    SELECT 1 FROM pg_roles WHERE rolname = 'registro_user'
+) \gexec
+
+SELECT 'CREATE DATABASE registro_voo OWNER registro_user'
+WHERE NOT EXISTS (
+    SELECT 1 FROM pg_database WHERE datname = 'registro_voo'
+) \gexec
+
+ALTER DATABASE registro_voo OWNER TO registro_user;
+
+REVOKE ALL ON DATABASE registro_voo FROM PUBLIC;
+
+GRANT CONNECT ON DATABASE registro_voo TO registro_user;
+
+\connect registro_voo
+
+GRANT USAGE, CREATE ON SCHEMA public TO registro_user;

@@ -7,6 +7,17 @@ spring:
         enabled: false
       retry:
         enabled: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:engsoft2}
+    password: ${RABBITMQ_PASSWORD:engsoft2}
+    connection-timeout: 2s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/planos_voo}
     username: ${SPRING_DATASOURCE_USERNAME:gestao_user}

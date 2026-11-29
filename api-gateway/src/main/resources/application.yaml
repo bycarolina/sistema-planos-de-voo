@@ -30,6 +30,11 @@ spring:
           predicates:
             - Path=/api/aeroportos/**,/api/aerovias/**
 
+        - id: registro-service
+          uri: lb://registro-service
+          predicates:
+            - Path=/api/registros/**
+
 eureka:
   client:
     serviceUrl:

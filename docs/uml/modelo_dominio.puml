@@ -157,4 +157,21 @@ ValidadorPlanoVooService ..> CalculadorSlotsService
 ValidadorPlanoVooService ..> VerificadorDisponibilidadeRecursos
 AlocadorRecursosService ..> PlanoVoo
 AlocadorRecursosService ..> CalculadorSlotsService
+package "Registro - domain.model" {
+  class RegistroPlanoVoo <<Record>> {
+    - eventId : UUID
+    - planoId : UUID
+    - criador : String
+    - aprovadoEm : Instant
+    - registradoEm : Instant
+    - payload : String
+  }
+}
+
+note right of RegistroPlanoVoo
+  Historico independente da gestao.
+  Identificacao unica por evento.
+  Preserva os dados da aprovacao.
+end note
+
 @enduml

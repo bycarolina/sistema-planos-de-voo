@@ -33,6 +33,7 @@ class ApiGatewayApplicationTests {
     private static final HttpServer first = startUpstream();
     private static final HttpServer second = startUpstream();
     private static final HttpServer cadastro = startUpstream();
+    private static final HttpServer registro = startUpstream();
     @LocalServerPort int port;
     @Autowired SimpleReactiveDiscoveryProperties discovery;
     private final HttpClient http = HttpClient.newHttpClient();
@@ -80,7 +81,7 @@ class ApiGatewayApplicationTests {
     }
 
     @AfterAll
-    static void stopUpstreams() { first.stop(0); second.stop(0); cadastro.stop(0); executor.shutdownNow(); }
+    static void stopUpstreams() { first.stop(0); second.stop(0); cadastro.stop(0); registro.stop(0); executor.shutdownNow(); }
 
     private HttpResponse<String> get(String path) throws Exception {
         return http.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).GET().build(),
@@ -138,7 +139,10 @@ class ApiGatewayApplicationTests {
                         "127.0.0.1", second.getAddress().getPort(), false)),
                 "cadastro-service", List.of(
                 new DefaultServiceInstance("cadastro-1", "cadastro-service",
-                        "127.0.0.1", cadastro.getAddress().getPort(), false)));
+                        "127.0.0.1", cadastro.getAddress().getPort(), false)),
+                "registro-service", List.of(
+                new DefaultServiceInstance("registro-1", "registro-service",
+                        "127.0.0.1", registro.getAddress().getPort(), false)));
         discovery.setInstances(Map.of());
         try { assertThat(get("/api/planos-voo").statusCode()).isEqualTo(503); }
         finally { discovery.setInstances(original); }
@@ -173,5 +177,23 @@ class ApiGatewayApplicationTests {
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.body()).doesNotContain(
                 "\"environment\":\"" + cadastro.getAddress().getPort() + "\"");
+    }
+
+    @DynamicPropertySource
+    static void registroInstance(DynamicPropertyRegistry registry) {
+        registry.add("spring.cloud.discovery.client.simple.instances.registro-service[0].uri",
+                () -> "http://127.0.0.1:" + registro.getAddress().getPort());
+    }
+
+    @Test
+    void routesRegistroToIndependentService() throws Exception {
+        for (String path : List.of(
+                "/api/registros",
+                "/api/registros/123")) {
+            var response = get(path);
+            assertThat(response.statusCode()).isEqualTo(200);
+            assertThat(response.body()).contains(
+                    "\"environment\":\"" + registro.getAddress().getPort() + "\"");
+        }
     }
 }

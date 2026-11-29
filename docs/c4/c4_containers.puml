@@ -8,18 +8,31 @@ System_Boundary(sb, "Sistema de Gestão de Planos de Voo") {
     Container(naming, "Naming Server", "Netflix Eureka - 8761", "Registro e descoberta de serviços.")
     Container(gestao, "Gestão de Planos de Voo", "Spring Boot - 8080", "Planos, pilotos, aeronaves, usuários e reservas.")
     Container(cadastro, "Cadastro", "Spring Boot - 8081", "Aeroportos, vagas cadastradas e aerovias.")
-    ContainerDb(dbGestao, "planos_voo", "PostgreSQL", "Dados da gestão e reservas.")
+    Container(registro, "Registro", "Spring Boot - 8082", "Histórico de planos aprovados.")
+    ContainerQueue(rabbit, "RabbitMQ", "AMQP - 5672", "Distribuição dos eventos de aprovação.")
+    ContainerDb(dbGestao, "planos_voo", "PostgreSQL", "Dados da gestão, reservas e outbox.")
     ContainerDb(dbCadastro, "cadastro_voo", "PostgreSQL", "Cadastro da malha aérea.")
+    ContainerDb(dbRegistro, "registro_voo", "PostgreSQL", "Histórico de aprovações.")
 }
 
 Rel(cliente, gateway, "Envia requisições", "HTTP Basic / JSON")
 Rel(gateway, gestao, "Encaminha operações de gestão", "HTTP / JSON")
 Rel(gateway, cadastro, "Encaminha operações de cadastro", "HTTP / JSON")
+Rel(gateway, registro, "Encaminha consultas históricas", "HTTP / JSON")
+
 Rel(gateway, naming, "Registro e descoberta", "Eureka")
 Rel(gestao, naming, "Registro e descoberta", "Eureka")
 Rel(cadastro, naming, "Registro e descoberta", "Eureka")
+Rel(registro, naming, "Registro e descoberta", "Eureka")
+
 Rel(gestao, cadastro, "Consulta aeroportos e aerovias", "HTTP / JSON")
 Rel(cadastro, gestao, "Valida credenciais de usuários", "HTTP Basic")
-Rel(gestao, dbGestao, "Persiste dados", "JDBC")
+Rel(registro, gestao, "Valida credenciais de usuários", "HTTP Basic")
+
+Rel(gestao, rabbit, "Publica eventos de aprovação", "AMQP / JSON")
+Rel(rabbit, registro, "Entrega eventos de aprovação", "AMQP / JSON")
+
+Rel(gestao, dbGestao, "Persiste dados e eventos", "JDBC")
 Rel(cadastro, dbCadastro, "Persiste dados", "JDBC")
+Rel(registro, dbRegistro, "Persiste histórico", "JDBC")
 @enduml

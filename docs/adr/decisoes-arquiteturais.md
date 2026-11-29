@@ -71,3 +71,15 @@
 - **Decisão Adotada:** Utilizar RestClient, interfaces HTTP e descoberta de serviços pelo Eureka. As consultas são realizadas por adaptadores de saída.
 - **Justificativa:** Preservar a arquitetura hexagonal e distinguir recursos inexistentes (404) de falhas de comunicação (503).
 - **Consequências:** As chamadas possuem limites de tempo de conexão e leitura. O cadastro consulta a gestão para autenticar usuários e disponibiliza uma credencial técnica restrita às consultas internas.
+
+## ADR-13: Comunicação Assíncrona com RabbitMQ
+
+- **Decisão Adotada:** Publicar eventos de aprovação por meio do RabbitMQ, utilizando exchanges e filas duráveis, mensagens persistentes e confirmação de publicação.
+- **Alternativas Consideradas:** Comunicação HTTP síncrona ou publicação direta durante a aprovação.
+- **Justificativa:** Desacoplar a gestão do registro histórico. A outbox armazena o evento na mesma transação da aprovação e permite recuperar publicações pendentes após falhas de comunicação.
+
+## ADR-14: Registro Histórico e Idempotência
+
+- **Decisão Adotada:** Armazenar os eventos de aprovação em um microsserviço com banco de dados independente.
+- **Justificativa:** Preservar os dados existentes no momento da aprovação, sem reconstruir o histórico por consultas aos demais serviços.
+- **Consequências:** O registro utiliza o identificador único do evento para impedir duplicações. O cancelamento de um plano não altera seu histórico de aprovação. Mensagens rejeitadas são encaminhadas à DLQ.

@@ -10,11 +10,16 @@ Sistema desenvolvido em Java 17+, Spring Boot 3 e Spring Cloud, utilizando Arqui
 | Naming Server | Registro e descoberta de serviços | 8761 |
 | Gestão de Planos de Voo | Planos, pilotos, aeronaves, usuários e reservas | 8080 |
 | Cadastro | Aeroportos, vagas cadastradas e aerovias | 8081 |
+| Registro | Histórico de planos aprovados | 8082 |
 | PostgreSQL | Persistência dos dados | 5432 |
+| RabbitMQ | Comunicação assíncrona | 5672 |
+| RabbitMQ Management | Painel de mensageria | 15672 |
 
-Os serviços de gestão e cadastro possuem bancos de dados e usuários de banco independentes, sem compartilhamento de entidades JPA ou relacionamentos entre bancos.
+Os serviços de gestão, cadastro e registro possuem bancos de dados e usuários de banco independentes, sem compartilhamento de entidades JPA ou relacionamentos entre bancos.
 
 A gestão consulta os dados da malha aérea por HTTP, utilizando RestClient e descoberta de serviços pelo Eureka.
+
+As aprovações são comunicadas ao registro por eventos JSON publicados no RabbitMQ. A outbox garante a recuperação de publicações pendentes, enquanto o registro mantém o histórico em seu próprio banco de dados.
 
 ### Organização dos serviços de negócio
 
@@ -38,20 +43,24 @@ A gestão também possui adaptadores de saída para comunicação HTTP e publica
 
 Executar os comandos a partir da raiz do projeto.
 
-### 1. PostgreSQL
+### 1. PostgreSQL e RabbitMQ
 
 ```powershell
 docker compose up -d
 docker exec planos-voo-db pg_isready -U pas_user -d planos_voo
 ```
 
-A inicialização de um volume novo cria os bancos planos_voo e cadastro_voo, com usuários e permissões independentes.
+A inicialização de um volume novo cria os bancos planos_voo, cadastro_voo e registro_voo, com usuários e permissões independentes.
 
 Para volumes existentes que já passaram pela separação dos cadastros, o script de isolamento pode ser executado manualmente:
 
 ```powershell
 Get-Content scripts/isolar-bancos.sql | docker exec -i planos-voo-db psql -U pas_user -d planos_voo -v ON_ERROR_STOP=1
 ```
+
+Painel do RabbitMQ: http://localhost:15672
+
+Credenciais de demonstração: engsoft2 / engsoft2.
 
 ### 2. Naming Server
 
@@ -85,7 +94,15 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=demo"
 
 A senha técnica deve ser a mesma nos dois serviços.
 
-### 5. API Gateway
+### 5. Registro
+
+Em outro terminal:
+
+```powershell
+mvn -f registro-service/pom.xml spring-boot:run
+```
+
+### 6. API Gateway
 
 Em outro terminal:
 
@@ -108,6 +125,10 @@ A gestão, com o perfil demo, inicializa:
 - Um plano aprovado em data passada.
 - Um plano em edição.
 - Um plano cancelado.
+
+Os planos aprovados durante a carga inicial geram eventos para o registro histórico.
+
+Em bancos existentes anteriores à implementação da mensageria, os planos antigos não possuem eventos de aprovação. Esses registros não são reconstruídos com datas fictícias.
 
 ## Autenticação e controle de acesso
 
@@ -153,6 +174,15 @@ A ocupação das vagas e altitudes permanece sob responsabilidade da gestão.
 - /api/disponibilidade
 - /api/usuarios-sistema
 
+### Registro
+
+| Método | Endpoint | Operação |
+| --- | --- | --- |
+| GET | /api/registros | Listar histórico de aprovações do usuário |
+| GET | /api/registros/{planoId} | Consultar registro de um plano |
+
+O histórico preserva os dados do momento da aprovação, inclusive após o cancelamento do plano.
+
 ### Exemplos de consulta
 
 ```powershell
@@ -166,10 +196,55 @@ A consulta de um recurso inexistente retorna HTTP 404. A indisponibilidade do ca
 
 As chamadas HTTP entre os serviços possuem timeout de conexão de 1 segundo e de leitura de 5 segundos.
 
+## Comunicação assíncrona
+
+| Recurso | Nome |
+| --- | --- |
+| Exchange | planos.v1.aprovados |
+| Fila | planos.v1.aprovados.registro |
+| Dead Letter Exchange | planos.v1.dead |
+| Dead Letter Queue | planos.v1.aprovados.registro.dlq |
+
+Os eventos possuem identificador único, instante da aprovação, versão do contrato e os dados do plano aprovado.
+
+A gestão armazena o evento na outbox durante a aprovação. O publicador verifica eventos pendentes periodicamente e confirma sua entrega ao RabbitMQ.
+
+O registro consome os eventos, armazena o histórico e ignora eventos duplicados. A confirmação do consumo ocorre após a conclusão da gravação.
+
+### Contrato do evento de aprovação
+
+Formato JSON, versão 1:
+
+| Campo | Conteúdo |
+| --- | --- |
+| eventId | Identificador único do evento (UUID) |
+| occurredAt | Instante da aprovação em UTC |
+| schemaVersion | Versão do contrato |
+| planoId | Identificador do plano (UUID) |
+| criador | Usuário responsável |
+| pilotoId, pilotoNome | Identificação do piloto |
+| aeronave | Identificação, categoria e características da aeronave |
+| origemCodigo, destinoCodigo | Aeroportos do plano |
+| dataHoraPartida | Partida prevista |
+| trechos | Aerovias, altitudes, horários, pousos, sobrevoos, vagas, permanências e slots |
+
+O identificador da mensagem AMQP corresponde ao eventId. O evento não contém credenciais ou senhas.
+
+### Consistência eventual e recuperação
+
+A aprovação, as reservas e a inclusão do evento na outbox pertencem à mesma transação local. Não existe transação distribuída entre os serviços.
+
+O registro histórico pode ficar temporariamente atrasado em relação à aprovação. Caso o RabbitMQ esteja indisponível, o evento permanece na outbox para nova tentativa de publicação.
+
+Caso o consumidor esteja indisponível, as mensagens permanecem na fila durável até sua retomada.
+
+Mensagens rejeitadas são encaminhadas à DLQ para diagnóstico. Após identificar e corrigir a causa da falha, mensagens recuperáveis podem ser reenviadas manualmente, preservando o identificador original. O reenvio não é automático.
+
 ## Swagger
 
 - Gestão: http://localhost:8080/swagger-ui.html
 - Cadastro: http://localhost:8081/swagger-ui.html
+- Registro: http://localhost:8082/swagger-ui.html
 
 ## Testes
 
@@ -178,11 +253,25 @@ mvn clean test
 mvn -f naming-server/pom.xml clean test
 mvn -f api-gateway/pom.xml clean test
 mvn -f cadastro-service/pom.xml clean test
+mvn -f registro-service/pom.xml clean test
 ```
 
 Os testes funcionais podem ser realizados pelo Swagger e pelo Gateway.
 
 Para demonstrar a indisponibilidade do cadastro, interromper o serviço, consultar um plano de voo e verificar o retorno HTTP 503. Reiniciar o cadastro e aguardar a recuperação da comunicação.
+
+### Testes de mensageria
+
+- Aprovar um plano e consultar seu registro pelo Gateway.
+- Reenviar o mesmo evento e verificar que não ocorre duplicação.
+- Cancelar um plano aprovado e verificar a preservação do histórico.
+- Interromper o RabbitMQ, aprovar um plano e verificar o evento pendente na outbox.
+- Reiniciar o RabbitMQ e verificar a publicação e o registro automáticos.
+
+```powershell
+docker compose stop rabbitmq
+docker compose start rabbitmq
+```
 
 ## Encerramento
 
@@ -192,7 +281,7 @@ Interromper as aplicações Java com Ctrl+C e executar:
 docker compose stop
 ```
 
-Os dados são preservados no volume do PostgreSQL.
+Os dados são preservados nos volumes do PostgreSQL e do RabbitMQ.
 
 ## Documentação
 
@@ -215,3 +304,7 @@ Introdução do API Gateway, registro e descoberta de serviços, com rotas expl�
 ### Etapa 3 - Serviço de Cadastro
 
 Extração dos aeroportos e aerovias para um serviço independente. Comunicação HTTP entre gestão e cadastro, persistência isolada e tratamento de indisponibilidade.
+
+### Etapa 4 - Serviço de Registro e Mensageria
+
+Introdução do RabbitMQ e do microsserviço de registro histórico. Publicação recuperável por outbox transacional, consumo idempotente, persistência independente e consulta pelo Gateway.
