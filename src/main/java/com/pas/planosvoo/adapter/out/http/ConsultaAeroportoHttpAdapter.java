@@ -5,7 +5,6 @@ import com.pas.planosvoo.application.exception.CadastroIndisponivelException;
 import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroportoPort;
 import com.pas.planosvoo.domain.exception.DominioException;
 import com.pas.planosvoo.domain.model.Aeroporto;
-import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
@@ -30,26 +29,6 @@ public class ConsultaAeroportoHttpAdapter implements ConsultaAeroportoPort {
             throw new CadastroIndisponivelException(
                     "Falha na consulta remota de aeroporto.", e);
         }
-    }
-
-    @Override
-    public List<Aeroporto> listarTodos() {
-        try {
-            var resposta = proxy.listarAeroportos();
-            if (resposta == null) {
-                throw new CadastroIndisponivelException(
-                        "Resposta invalida do cadastro de aeroportos.");
-            }
-            return resposta.stream().map(this::converter).toList();
-        } catch (RestClientException | IllegalStateException e) {
-            throw new CadastroIndisponivelException(
-                    "Falha na listagem remota de aeroportos.", e);
-        }
-    }
-
-    @Override
-    public boolean existePorCodigo(String codigo) {
-        return buscarPorCodigo(codigo).isPresent();
     }
 
     private Aeroporto converter(AeroportoResponse dto) {

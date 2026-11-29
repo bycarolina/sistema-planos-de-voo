@@ -58,12 +58,12 @@ public class DataSeeder implements CommandLineRunner {
 
         log.info("Iniciando carga de dados inicial. Data de referencia: {}", DATA_REFERENCIA);
 
-        // 3. Pilotos
+        // 1. Pilotos
         pilotoUseCase.cadastrar("PIL-001", "Comandante Helena Silva");
         pilotoUseCase.cadastrar("PIL-002", "Comandante Rafael Costa");
         pilotoUseCase.cadastrar("PIL-003", "Comandante Mariana Souza");
 
-        // 4. Aeronaves das 3 categorias
+        // 2. Aeronaves das 3 categorias
         aeronaveUseCase.cadastrar(new CadastrarAeronaveCommand(
                 "PT-ABC", "PARTICULAR", 400.0, 1200.0, "AeroManutencao Sul Ltda", null, null, null));
         aeronaveUseCase.cadastrar(new CadastrarAeronaveCommand(
@@ -71,14 +71,14 @@ public class DataSeeder implements CommandLineRunner {
         aeronaveUseCase.cadastrar(new CadastrarAeronaveCommand(
                 "PR-CRG", "COMERCIAL_CARGA", 750.0, 2500.0, null, "CargoSul Express", null, 45.5));
 
-        // 5. Planos APROVADOS na DATA_REFERENCIA (2026-12-15) ocupando 6 das 8 aerovias (75% >= 60%): R1, R4, R3, R6, R7, R2
+        // 3. Planos APROVADOS na DATA_REFERENCIA (2026-12-15) ocupando 6 das 8 aerovias (75% >= 60%): R1, R4, R3, R6, R7, R2
 
         // Plano Aprovado 1 (Carga): POA -> R1 -> FLN (sobrevoo) -> R4 -> CWB (pouso vaga 1)
         LocalDateTime partida1 = DATA_REFERENCIA.atTime(1, 0, 0);
         PlanoVoo p1 = criarPlanoUseCase.executar("operador1", "PIL-001", "PR-CRG", "POA", "CWB", partida1);
         p1 = definirPercursoUseCase.executar("operador1", p1.getId(), List.of(
                 new TrechoInput("R1", 29000, partida1, TipoPassagem.SOBREVOO, null, 0),
-                new TrechoInput("R4", 29000, partida1.plusSeconds(1742), TipoPassagem.POUSO, 1, 60)
+                new TrechoInput("R4", 29000, partida1.plusSeconds(1742 /* 363 km a 750 km/h */), TipoPassagem.POUSO, 1, 60)
         ));
         aprovarPlanoUseCase.executar("operador1", p1.getId());
 
@@ -95,7 +95,7 @@ public class DataSeeder implements CommandLineRunner {
         PlanoVoo p3 = criarPlanoUseCase.executar("operador1", "PIL-003", "PT-ABC", "CWB", "CWB", partida3);
         p3 = definirPercursoUseCase.executar("operador1", p3.getId(), List.of(
                 new TrechoInput("R6", 26000, partida3, TipoPassagem.POUSO, 1, 30),
-                new TrechoInput("R7", 26000, partida3.plusSeconds(3240).plusMinutes(30), TipoPassagem.POUSO, 2, 60)
+                new TrechoInput("R7", 26000, partida3.plusSeconds(3240 /* 360 km a 400 km/h */).plusMinutes(30), TipoPassagem.POUSO, 2, 60)
         ));
         aprovarPlanoUseCase.executar("operador1", p3.getId());
 
@@ -107,7 +107,7 @@ public class DataSeeder implements CommandLineRunner {
         ));
         aprovarPlanoUseCase.executar("operador1", p4.getId());
 
-        // 6. Plano APROVADO no passado (para demonstrar que nao pode ser cancelado)
+        // 4. Plano APROVADO no passado (para demonstrar que nao pode ser cancelado)
         LocalDateTime partidaPassada = LocalDateTime.of(2026, 1, 10, 9, 0, 0);
         PlanoVoo pPassado = criarPlanoUseCase.executar("operador1", "PIL-002", "PR-PAX", "POA", "GRU", partidaPassada);
         pPassado = definirPercursoUseCase.executar("operador1", pPassado.getId(), List.of(
@@ -115,14 +115,14 @@ public class DataSeeder implements CommandLineRunner {
         ));
         aprovarPlanoUseCase.executar("operador1", pPassado.getId());
 
-        // 7. Plano EM_EDICAO pronto para testes na DATA_REFERENCIA
+        // 5. Plano EM_EDICAO pronto para testes na DATA_REFERENCIA
         LocalDateTime partidaEdicao = DATA_REFERENCIA.atTime(12, 0, 0);
         PlanoVoo pEdicao = criarPlanoUseCase.executar("operador1", "PIL-003", "PT-ABC", "FLN", "POA", partidaEdicao);
         definirPercursoUseCase.executar("operador1", pEdicao.getId(), List.of(
                 new TrechoInput("R8", 25000, partidaEdicao, TipoPassagem.POUSO, 3, 40)
         ));
 
-        // 8. Plano CANCELADO
+        // 6. Plano CANCELADO
         LocalDateTime partidaCancelada = DATA_REFERENCIA.plusDays(1).atTime(15, 0, 0);
         PlanoVoo pCancelado = criarPlanoUseCase.executar("operador1", "PIL-001", "PR-PAX", "CWB", "FLN", partidaCancelada);
         pCancelado = definirPercursoUseCase.executar("operador1", pCancelado.getId(), List.of(

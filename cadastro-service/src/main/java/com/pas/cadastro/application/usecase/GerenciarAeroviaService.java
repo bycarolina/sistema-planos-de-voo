@@ -41,12 +41,6 @@ public class GerenciarAeroviaService implements GerenciarAeroviaUseCase {
 
     @Override
     @Transactional(readOnly = true)
-    public List<Aerovia> listarTodas() {
-        return aeroviaPort.listarTodas();
-    }
-
-    @Override
-    @Transactional(readOnly = true)
     public Aerovia buscarPorIdentificador(String identificador) {
         return aeroviaPort.buscarPorIdentificador(identificador.trim().toUpperCase())
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Aerovia nao encontrada: " + identificador));

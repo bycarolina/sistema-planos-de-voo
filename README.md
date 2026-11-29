@@ -246,6 +246,16 @@ Mensagens rejeitadas são encaminhadas à DLQ para diagnóstico. Após identific
 - Cadastro: http://localhost:8081/swagger-ui.html
 - Registro: http://localhost:8082/swagger-ui.html
 
+## Build
+
+```powershell
+mvn clean package
+mvn -f naming-server/pom.xml clean package
+mvn -f api-gateway/pom.xml clean package
+mvn -f cadastro-service/pom.xml clean package
+mvn -f registro-service/pom.xml clean package
+```
+
 ## Testes
 
 ```powershell
@@ -261,6 +271,11 @@ Os testes funcionais podem ser realizados pelo Swagger e pelo Gateway.
 Para demonstrar a indisponibilidade do cadastro, interromper o serviço, consultar um plano de voo e verificar o retorno HTTP 503. Reiniciar o cadastro e aguardar a recuperação da comunicação.
 
 ### Testes de mensageria
+
+- Validar um plano sem aprová-lo e verificar que nenhum registro foi gerado.
+- Tentar aprovar um plano com conflito e verificar que não foram efetivadas reservas nem gerado registro.
+- Interromper o Registro, aprovar um plano e verificar a mensagem pendente na fila.
+- Reiniciar o Registro e verificar o processamento da mensagem pendente.
 
 - Aprovar um plano e consultar seu registro pelo Gateway.
 - Reenviar o mesmo evento e verificar que não ocorre duplicação.

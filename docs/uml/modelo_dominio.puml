@@ -2,7 +2,7 @@
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 
-package "domain.enums" {
+package "Gestao - domain.enums" {
   enum SituacaoPlano {
     EM_EDICAO
     APROVADO
@@ -16,7 +16,7 @@ package "domain.enums" {
   }
 }
 
-package "domain.model" {
+package "Gestao - domain.model" {
   class Aeroporto <<Entity>> {
     - codigo : String
     - nome : String
@@ -29,6 +29,13 @@ package "domain.model" {
     - distanciaKm : double
     + calcularDuracao(velocidadeCruzeiroKmh : double) : Duration
     + calcularHorarioChegada(entrada : LocalDateTime, velocidadeCruzeiroKmh : double) : LocalDateTime
+  }
+
+  class UsuarioSistema <<Entity>> {
+    - id : Long
+    - username : String
+    - senha : String
+    - perfil : String
   }
 
   class Piloto <<Entity>> {
@@ -89,7 +96,7 @@ package "domain.model" {
   }
 }
 
-package "domain.vo" {
+package "Gestao - domain.vo" {
   class Trecho <<Value Object>> {
     - ordem : int
     - altitudePes : int
@@ -107,13 +114,13 @@ package "domain.vo" {
   }
 }
 
-package "domain.policy" {
+package "Gestao - domain.policy" {
   interface RegraOperacaoAeronave <<Strategy>> {
     + validar(trecho : Trecho) : List<String>
   }
 }
 
-package "domain.service" {
+package "Gestao - domain.service" {
   interface VerificadorDisponibilidadeRecursos {
     + aeroviaOcupada(aeroviaId : String, altitudePes : int, slot : SlotHorario) : boolean
     + vagaOcupada(aeroportoCodigo : String, numeroVaga : int, slot : SlotHorario) : boolean
@@ -157,6 +164,30 @@ ValidadorPlanoVooService ..> CalculadorSlotsService
 ValidadorPlanoVooService ..> VerificadorDisponibilidadeRecursos
 AlocadorRecursosService ..> PlanoVoo
 AlocadorRecursosService ..> CalculadorSlotsService
+package "Cadastro - domain.model" {
+  class "Aeroporto" as CadastroAeroporto <<Entity>> {
+    - codigo : String
+    - nome : String
+    - totalVagas : int
+    + possuiVagaValida(numeroVaga : int) : boolean
+  }
+
+  class "Aerovia" as CadastroAerovia <<Entity>> {
+    - identificador : String
+    - distanciaKm : double
+    + calcularDuracao(velocidadeCruzeiroKmh : double) : Duration
+    + calcularHorarioChegada(entrada : LocalDateTime, velocidadeCruzeiroKmh : double) : LocalDateTime
+  }
+}
+
+CadastroAerovia --> "1" CadastroAeroporto : origem
+CadastroAerovia --> "1" CadastroAeroporto : destino
+
+note right of CadastroAerovia
+  Cadastro independente da gestao.
+  Consulta dos dados por HTTP.
+end note
+
 package "Registro - domain.model" {
   class RegistroPlanoVoo <<Record>> {
     - eventId : UUID

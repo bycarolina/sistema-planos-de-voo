@@ -1,6 +1,7 @@
 package com.pas.planosvoo.domain.model;
 
 import com.pas.planosvoo.domain.enums.SituacaoPlano;
+import com.pas.planosvoo.domain.exception.AcessoNegadoException;
 import com.pas.planosvoo.domain.exception.DominioException;
 import com.pas.planosvoo.domain.vo.Trecho;
 import java.time.LocalDateTime;
@@ -99,7 +100,7 @@ public class PlanoVoo {
 
     public void garantirProprietario(String username) {
         if (!criador.equals(username)) {
-            throw new com.pas.planosvoo.domain.exception.AcessoNegadoException(
+            throw new AcessoNegadoException(
                     "O usuario nao possui acesso a este plano de voo.");
         }
     }

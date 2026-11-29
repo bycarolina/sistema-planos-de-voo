@@ -5,7 +5,6 @@ import com.pas.planosvoo.application.exception.CadastroIndisponivelException;
 import com.pas.planosvoo.application.port.out.cadastro.ConsultaAeroviaPort;
 import com.pas.planosvoo.domain.exception.DominioException;
 import com.pas.planosvoo.domain.model.Aerovia;
-import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
@@ -34,26 +33,6 @@ public class ConsultaAeroviaHttpAdapter implements ConsultaAeroviaPort {
             throw new CadastroIndisponivelException(
                     "Falha na consulta remota de aerovia.", e);
         }
-    }
-
-    @Override
-    public List<Aerovia> listarTodas() {
-        try {
-            var resposta = proxy.listarAerovias();
-            if (resposta == null) {
-                throw new CadastroIndisponivelException(
-                        "Resposta invalida do cadastro de aerovias.");
-            }
-            return resposta.stream().map(this::converter).toList();
-        } catch (RestClientException | IllegalStateException e) {
-            throw new CadastroIndisponivelException(
-                    "Falha na listagem remota de aerovias.", e);
-        }
-    }
-
-    @Override
-    public boolean existePorIdentificador(String identificador) {
-        return buscarPorIdentificador(identificador).isPresent();
     }
 
     private Aerovia converter(AeroviaResponse dto) {
